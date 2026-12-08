@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webb Reforged: Webb galaxies redrawn six ways</title>
+<meta name="description" content="Desktop wallpapers drawn from James Webb Space Telescope images of seven galaxies, in six graphic styles: contour map, scanlines, screen print, halftone poster, colour field and particle field.">
+<meta property="og:title" content="Webb Reforged">
+<meta property="og:description" content="Seven Webb galaxies, each redrawn six ways as desktop wallpapers.">
+<meta property="og:image" content="https://webb.deeptanshu.dev/img/banner.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14172A;--ink2:#1B1F38;--paper:#E9E7F3;--slate:#8D90B4;--rule:#2B2F4D;--sel:#86A8FF;
+--f:"Schibsted Grotesk",ui-sans-serif,system-ui,sans-serif;--gut:clamp(1.25rem,4vw,3.5rem)}
+*{box-sizing:border-box}
+html{background:var(--ink);color:var(--paper);font:400 1.0625rem/1.55 var(--f);-webkit-font-smoothing:antialiased}
+body{margin:0}
+a{color:var(--paper);text-decoration-color:var(--slate);text-underline-offset:.2em}
+a:hover{text-decoration-color:var(--sel)}
+:focus-visible{outline:2px solid var(--sel);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1500px;margin:0 auto;padding:0 var(--gut)}
+header.top{display:flex;flex-wrap:wrap;gap:.5rem 1rem;justify-content:space-between;align-items:baseline;padding-top:1.5rem;padding-bottom:1.5rem}
+.mark{font-weight:800;letter-spacing:-.01em;text-decoration:none}
+.top nav a{color:var(--slate);margin-left:1.5rem}
+h1{font-weight:800;font-size:clamp(2.6rem,7.2vw,6.6rem);line-height:.95;letter-spacing:-.035em;margin:2.5rem 0 1.25rem;max-width:12ch}
+.lede{color:var(--slate);max-width:58ch;margin:0 0 2.5rem;font-size:1.125rem}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 17rem;gap:2rem;align-items:start}
+.view{position:relative;aspect-ratio:16/9;background:var(--ink2);overflow:hidden}
+.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s ease}
+.view img.out{opacity:0}
+.side h2{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0 0 .35rem}
+.facts{margin:0 0 1.25rem;color:var(--slate);font-variant-numeric:tabular-nums}
+.facts div{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid var(--rule);padding:.4rem 0}
+.facts dt{color:var(--slate)} .facts dd{margin:0;color:var(--paper);text-align:right}
+.side p{margin:0 0 1rem;color:var(--slate);font-size:.95rem}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{color:var(--slate);font-size:.95rem;padding:0;margin-bottom:.6rem}
+.styles{margin-top:1.5rem}
+.styles .opts{display:flex;flex-wrap:wrap;gap:.25rem}
+.styles label{position:relative;cursor:pointer}
+.styles input,.galaxies input{position:absolute;opacity:0;pointer-events:none}
+.styles span{display:block;padding:.55rem 1rem;border:1px solid var(--rule);border-radius:999px;font-weight:500;color:var(--slate)}
+.styles label:hover span{color:var(--paper)}
+.styles input:checked+span{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.styles input:focus-visible+span,.galaxies input:focus-visible~img{outline:2px solid var(--sel);outline-offset:3px}
+.galaxies{margin-top:1.5rem}
+.galaxies .opts{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.6rem}
+.galaxies label{position:relative;cursor:pointer;font-size:.85rem;line-height:1.25;color:var(--slate)}
+.galaxies img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;opacity:.55;transition:opacity .2s}
+.galaxies label:hover img{opacity:.85}
+.galaxies input:checked~img{opacity:1;box-shadow:0 0 0 2px var(--sel)}
+.galaxies input:checked~span{color:var(--paper)}
+.galaxies span{display:block;margin-top:.4rem}
+section{margin-top:6rem}
+section>h2{font-size:clamp(1.8rem,3.4vw,2.8rem);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:0 0 .75rem}
+section>p{color:var(--slate);max-width:62ch;margin:0 0 2rem}
+.matrix{overflow-x:auto}
+.matrix table{border-collapse:separate;border-spacing:.4rem;min-width:1100px;width:100%;margin-left:-.4rem}
+.matrix th{font-weight:500;text-align:left;font-size:.85rem;color:var(--slate);vertical-align:bottom}
+.matrix th[scope=row]{width:11rem;color:var(--paper);font-size:1rem;vertical-align:middle;padding-right:.75rem}
+.matrix th small{display:block;color:var(--slate);font-size:.8rem;font-weight:400;line-height:1.3;margin-top:.2rem}
+.matrix button{display:block;width:100%;padding:0;border:0;background:var(--ink2);cursor:pointer}
+.matrix button img{display:block;width:100%;height:auto}
+.matrix button:hover img{filter:brightness(1.12)}
+pre{background:var(--ink2);border-left:2px solid var(--rule);padding:1.25rem 1.5rem;overflow-x:auto;font-size:.95rem;line-height:1.7;max-width:56rem}
+code{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.credits table{border-collapse:collapse;width:100%;font-size:.92rem}
+.credits td{border-top:1px solid var(--rule);padding:.6rem 1rem .6rem 0;vertical-align:top;color:var(--slate)}
+.credits td:first-child{color:var(--paper);white-space:nowrap}
+footer{margin:6rem 0 3rem;color:var(--slate);font-size:.92rem;max-width:70ch}
+@media (max-width:980px){.stage{grid-template-columns:1fr}.galaxies .opts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:560px){.galaxies .opts{grid-template-columns:repeat(2,minmax(0,1fr))}.top nav a{margin-left:1rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a class="mark" href="./">Webb Reforged</a>
+  <nav><a href="#all">All 42</a><a href="#make">Make your own</a><a href="https://github.com/Deeptanshuu/webb-reforged">GitHub</a></nav>
+</header>
+<main class="wrap">
+  <h1>Seven Webb galaxies, six ways to draw them.</h1>
+  <p class="lede">Desktop wallpapers made from real James Webb Space Telescope images. Every line, dot and stroke follows the galaxy&rsquo;s own light. Pick a galaxy, then switch styles.</p>
+
+  <div class="stage">
+    <div class="view" aria-live="polite"><img id="a" src="img/contour/m82.jpg" alt="Cigar Galaxy as a contour map"><img id="b" class="out" alt=""></div>
+    <aside class="side">
+      <h2 id="g-name">Cigar Galaxy</h2>
+      <dl class="facts" id="facts"></dl>
+      <p id="s-desc"></p>
+      <p><a id="open" href="img/contour/m82.jpg">Open this image</a> (1280 px preview)</p>
+    </aside>
+  </div>
+
+  <fieldset class="styles"><legend>Style</legend><div class="opts">
+<label><input type="radio" name="style" value="contour" checked><span>Contour map</span></label>
+<label><input type="radio" name="style" value="scanlines"><span>Scanlines</span></label>
+<label><input type="radio" name="style" value="riso"><span>Screen print</span></label>
+<label><input type="radio" name="style" value="halftone"><span>Halftone poster</span></label>
+<label><input type="radio" name="style" value="field"><span>Colour field</span></label>
+<label><input type="radio" name="style" value="particles"><span>Particle field</span></label>
+  </div></fieldset>
+
+  <fieldset class="galaxies"><legend>Galaxy</legend><div class="opts">
+<label><input type="radio" name="galaxy" value="m82" checked><img src="img/contour/m82.jpg" alt="" loading="lazy" data-k="m82"><span>Cigar Galaxy</span></label>
+<label><input type="radio" name="galaxy" value="phantom"><img src="img/contour/phantom.jpg" alt="" loading="lazy" data-k="phantom"><span>Phantom Galaxy</span></label>
+<label><input type="radio" name="galaxy" value="arp107"><img src="img/contour/arp107.jpg" alt="" loading="lazy" data-k="arp107"><span>Arp 107</span></label>
+<label><input type="radio" name="galaxy" value="twins"><img src="img/contour/twins.jpg" alt="" loading="lazy" data-k="twins"><span>IC 2163 &amp; NGC 2207</span></label>
+<label><input type="radio" name="galaxy" value="penguin"><img src="img/contour/penguin.jpg" alt="" loading="lazy" data-k="penguin"><span>The Penguin and the Egg</span></label>
+<label><input type="radio" name="galaxy" value="centaurus"><img src="img/contour/centaurus.jpg" alt="" loading="lazy" data-k="centaurus"><span>Centaurus A</span></label>
+<label><input type="radio" name="galaxy" value="sombrero"><img src="img/contour/sombrero.jpg" alt="" loading="lazy" data-k="sombrero"><span>Sombrero Galaxy</span></label>
+  </div></fieldset>
+
+  <section id="all">
+    <h2>All 42</h2>
+    <p>Each row is one style, each column one galaxy. Choose any image to load it above.</p>
+    <div class="matrix"><table>
+<thead><tr><th scope="col"><span class="sr">Style</span></th><th scope="col">Cigar Galaxy</th><th scope="col">Phantom Galaxy</th><th scope="col">Arp 107</th><th scope="col">IC 2163 &amp; NGC 2207</th><th scope="col">The Penguin and the Egg</th><th scope="col">Centaurus A</th><th scope="col">Sombrero Galaxy</th></tr></thead>
+<tbody>
+<tr><th scope="row">Contour map<small>isophote lines and tinted bands, printed-map furniture</small></th><td><button type="button" data-s="contour" data-g="m82" aria-label="Show Cigar Galaxy as Contour map"><img src="img/contour/m82.jpg" alt="" loading="lazy" width="1280" height="720"></button></td><td><button type="button" data-s="contour" data-g="phantom" aria-label="Show Phantom Galaxy as Contour map"><img src="img/contour/phantom.jpg" alt="" loading="lazy" width="1280" height="720"></button></td><td><button type="button" data-s="contour" data-g="arp107" aria-label="Show Arp 107 as Contour map"><img src="img/contour/arp107.jpg" alt="" loading="lazy" width="1280" height="720"></button></td><td><button type="button" data-s="contour" data-g="twins" aria-label="Show IC 2163 &amp; NGC 2207 as Contour map"><img src="img/contour/twins.jpg" alt="" loading="lazy" width="1280" height="720"></button></td><td><button type="button" data-s="contour" data-g="penguin" aria-label="Show The Penguin and the Egg as Contour map"><img src="img/contour/penguin.jpg" alt="" loading="lazy" width="1280" height="720"></button></td><td><button type="button" data-s="contour" data-g="centaurus" aria-label="Show Centaurus A as Contour map"><img src="img/contour/centaurus.jpg" alt="" loading="lazy" width="1280" height="720"></button></td><td><button type="button" data-s="contour" data-g="sombrero" aria-label="Show Sombrero Galaxy as Contour map"><img src="img/contour/sombrero.jpg" alt="" loading="lazy" width="1280" height="720"></button></td></tr>
+<tr><th scope="row">Scanlines<small>stacked ridgelines with hidden-line occlusion</small></th><td><button type="button" data-s="scanlines" data-g="m82" aria-label="Show Cigar Galaxy as Scanlines"><img src="img/scanlines/m82.jpg" alt="" loading="lazy" width="1280" height="720"></button></td><td><button type="button" data-s="scanlines" data-g="phantom" aria-label="Show Phantom Galaxy as Scanlines"><img src="img/scanlines/phantom.jpg" alt="" loading="lazy" width="1280" height="720"></button></td><td><button type="button" data-s="scanlines" data-g="arp107" aria-label="Show Arp 107 as Scanlines"><img src="img/scanlines/arp107.jpg" alt="" loading="lazy" width="1280" height="720"></button></td><td><button type="button" data-s="scanlines" data-g="twins" aria-label="Show IC 2163 &amp; NGC 2207 as Scanlines"><img src="img/scanlines/twins.jpg" alt="" loading="lazy" width="1280" height="720"></button></td><td><button type="button" data-s="scanlines" data-g="penguin" aria-label="Show The Penguin and the Egg as Scanlines"><img src="img/scanlines/penguin.jpg" alt="" loading="lazy" width="1280" height="720"></button></td><td><button type="button" data-s="scanlines" data-g="centaurus" aria-label="Show Centaurus A as Scanlines"><img src="img/scanlines/centaurus.jpg" alt="" loading="lazy" width="1280" height="720"></button></td><td><button type="button" data-s="scanlines" data-g="sombrero" aria-label="Show Sombrero Galaxy as Scanlines"><img src="img/scanlines/sombrero.jpg" alt="" loading="lazy" width="1280" height="720"></button></td></tr>
+<tr><th scope="row">Screen print<small>three spot inks, misregistered, on paper</small></th><td><button type="button" data-s="riso" data-g="m82" aria-label="Show Cigar Galaxy as Screen print"><img src="img/riso/m82.jpg" alt="" loading="lazy" width="1280" height="720"></button></td><td><button type="button" data-s="riso" data-g="phantom" aria-label="Show Phantom Galaxy as Screen print"><img src="img/riso/phantom.jpg" alt="" loading="lazy" width="1280" height="720"></button></td><td><button type="button" data-s="riso" data-g="arp107" aria-label="Show Arp 107 as Screen print"><img src="img/riso/arp107.jpg" alt="" loading="lazy" width="1280" height="720"></button></td><td><button type="button" data-s="riso" data-g="twins" aria-label="Show IC 2163 &amp; NGC 2207 as Screen print"><img src="img/riso/twins.jpg" alt="" loading="lazy" width="1280" height="720"></button></td><td><button type="button" data-s="riso" data-g="penguin" aria-label="Show The Penguin and the Egg as Screen print"><img src="img/riso/penguin.jpg" alt="" loading="lazy" width="1280" height="720"></button></td><td><button type="button" data-s="riso" data-g="centaurus" aria-label="Show Centaurus A as Screen print"><img src="img/riso/centaurus.jpg" alt="" loading="lazy" width="1280" height="720"></button></td><td><button type="button" data-s="riso" data-g="sombrero" aria-label="Show Sombrero Galaxy as Screen print"><img src="img/riso/sombrero.jpg" alt="" loading="lazy" width="1280" height="720"></button></td></tr>
+<tr><th scope="row">Halftone poster<small>Swiss poster: dot screen, big type, info row</small></th><td><button type="button" data-s="halftone" data-g="m82" aria-label="Show Cigar Galaxy as Halftone poster"><img src="img/halftone/m82.jpg" alt="" loading="lazy" width="1280" height="720"></button></td><td><button type="button" data-s="halftone" data-g="phantom" aria-label="Show Phantom Galaxy as Halftone poster"><img src="img/halftone/phantom.jpg" alt="" loading="lazy" width="1280" height="720"></button></td><td><button type="button" data-s="halftone" data-g="arp107" aria-label="Show Arp 107 as Halftone poster"><img src="img/halftone/arp107.jpg" alt="" loading="lazy" width="1280" height="720"></button></td><td><button type="button" data-s="halftone" data-g="twins" aria-label="Show IC 2163 &amp; NGC 2207 as Halftone poster"><img src="img/halftone/twins.jpg" alt="" loading="lazy" width="1280" height="720"></button></td><td><button type="button" data-s="halftone" data-g="penguin" aria-label="Show The Penguin and the Egg as Halftone poster"><img src="img/halftone/penguin.jpg" alt="" loading="lazy" width="1280" height="720"></button></td><td><button type="button" data-s="halftone" data-g="centaurus" aria-label="Show Centaurus A as Halftone poster"><img src="img/halftone/centaurus.jpg" alt="" loading="lazy" width="1280" height="720"></button></td><td><button type="button" data-s="halftone" data-g="sombrero" aria-label="Show Sombrero Galaxy as Halftone poster"><img src="img/halftone/sombrero.jpg" alt="" loading="lazy" width="1280" height="720"></button></td></tr>
+<tr><th scope="row">Colour field<small>domain-warped soft colour, OS-wallpaper calm</small></th><td><button type="button" data-s="field" data-g="m82" aria-label="Show Cigar Galaxy as Colour field"><img src="img/field/m82.jpg" alt="" loading="lazy" width="1280" height="720"></button></td><td><button type="button" data-s="field" data-g="phantom" aria-label="Show Phantom Galaxy as Colour field"><img src="img/field/phantom.jpg" alt="" loading="lazy" width="1280" height="720"></button></td><td><button type="button" data-s="field" data-g="arp107" aria-label="Show Arp 107 as Colour field"><img src="img/field/arp107.jpg" alt="" loading="lazy" width="1280" height="720"></button></td><td><button type="button" data-s="field" data-g="twins" aria-label="Show IC 2163 &amp; NGC 2207 as Colour field"><img src="img/field/twins.jpg" alt="" loading="lazy" width="1280" height="720"></button></td><td><button type="button" data-s="field" data-g="penguin" aria-label="Show The Penguin and the Egg as Colour field"><img src="img/field/penguin.jpg" alt="" loading="lazy" width="1280" height="720"></button></td><td><button type="button" data-s="field" data-g="centaurus" aria-label="Show Centaurus A as Colour field"><img src="img/field/centaurus.jpg" alt="" loading="lazy" width="1280" height="720"></button></td><td><button type="button" data-s="field" data-g="sombrero" aria-label="Show Sombrero Galaxy as Colour field"><img src="img/field/sombrero.jpg" alt="" loading="lazy" width="1280" height="720"></button></td></tr>
+<tr><th scope="row">Particle field<small>strokes flowing along the galaxy&#x27;s own structure</small></th><td><button type="button" data-s="particles" data-g="m82" aria-label="Show Cigar Galaxy as Particle field"><img src="img/particles/m82.jpg" alt="" loading="lazy" width="1280" height="720"></button></td><td><button type="button" data-s="particles" data-g="phantom" aria-label="Show Phantom Galaxy as Particle field"><img src="img/particles/phantom.jpg" alt="" loading="lazy" width="1280" height="720"></button></td><td><button type="button" data-s="particles" data-g="arp107" aria-label="Show Arp 107 as Particle field"><img src="img/particles/arp107.jpg" alt="" loading="lazy" width="1280" height="720"></button></td><td><button type="button" data-s="particles" data-g="twins" aria-label="Show IC 2163 &amp; NGC 2207 as Particle field"><img src="img/particles/twins.jpg" alt="" loading="lazy" width="1280" height="720"></button></td><td><button type="button" data-s="particles" data-g="penguin" aria-label="Show The Penguin and the Egg as Particle field"><img src="img/particles/penguin.jpg" alt="" loading="lazy" width="1280" height="720"></button></td><td><button type="button" data-s="particles" data-g="centaurus" aria-label="Show Centaurus A as Particle field"><img src="img/particles/centaurus.jpg" alt="" loading="lazy" width="1280" height="720"></button></td><td><button type="button" data-s="particles" data-g="sombrero" aria-label="Show Sombrero Galaxy as Particle field"><img src="img/particles/sombrero.jpg" alt="" loading="lazy" width="1280" height="720"></button></td></tr>
+</tbody></table></div>
+  </section>
+
+  <section id="make">
+    <h2>Make your own</h2>
+    <p>The previews here are 1280 px wide. Render the full set at 4K, or any 16:9 size, with the command-line tool. All 42 take about 80 seconds on an M-series Mac.</p>
+<pre><code>git clone https://github.com/Deeptanshuu/webb-reforged
+cd webb-reforged
+uv sync
+uv run webb fetch      # source images from esawebb.org
+uv run webb render     # out/&lt;style&gt;/&lt;galaxy&gt;.jpg at 3840 x 2160
+uv run webb render -s riso -g phantom --width 5120</code></pre>
+    <p>Each style has a tuning table per galaxy at the top of its file in <code>webb/styles/</code>. Change the framing, palette or ink set there.</p>
+  </section>
+
+  <section class="credits" id="credits">
+    <h2>Credits</h2>
+    <p>Source images: NASA, ESA and CSA James Webb Space Telescope, via ESA/Webb under CC BY 4.0. Names, distances, constellations and coordinates come from each image&rsquo;s ESA/Webb page. The wallpapers are artistic reinterpretations, not scientific images.</p>
+    <table><tbody>
+<tr><td>Cigar Galaxy</td><td><a href="https://esawebb.org/images/weic2612a/">weic2612a</a></td><td>NASA, ESA, CSA, A. Smercina (STScI), T. Williams (University of Manchester), A. Pagan (STScI)</td></tr>
+<tr><td>Phantom Galaxy</td><td><a href="https://esawebb.org/images/potm2410a/">potm2410a</a></td><td>ESA/Webb, NASA &amp; CSA, A. Adamo (Stockholm University) and the FEAST JWST team</td></tr>
+<tr><td>Arp 107</td><td><a href="https://esawebb.org/images/weic2423a/">weic2423a</a></td><td>NASA, ESA, CSA, STScI</td></tr>
+<tr><td>IC 2163 &amp; NGC 2207</td><td><a href="https://esawebb.org/images/weic2426a/">weic2426a</a></td><td>NASA, ESA, CSA, STScI</td></tr>
+<tr><td>The Penguin and the Egg</td><td><a href="https://esawebb.org/images/weic2420a/">weic2420a</a></td><td>NASA, ESA, CSA, STScI</td></tr>
+<tr><td>Centaurus A</td><td><a href="https://esawebb.org/images/weic2615a/">weic2615a</a></td><td>NASA, ESA, CSA, STScI, A. Pagan (STScI), J. DePasquale (STScI), M. García Marín (ESA/STScI)</td></tr>
+<tr><td>Sombrero Galaxy</td><td>Webb image of M104</td><td>NASA, ESA, CSA, STScI</td></tr>
+    </tbody></table>
+  </section>
+</main>
+<footer class="wrap">Code under the MIT licence. Wallpapers under CC BY 4.0: keep the credit line when you share them.</footer>
+<script>
+const S=[{"key": "contour", "name": "Contour map", "desc": "isophote lines and tinted bands, printed-map furniture"}, {"key": "scanlines", "name": "Scanlines", "desc": "stacked ridgelines with hidden-line occlusion"}, {"key": "riso", "name": "Screen print", "desc": "three spot inks, misregistered, on paper"}, {"key": "halftone", "name": "Halftone poster", "desc": "Swiss poster: dot screen, big type, info row"}, {"key": "field", "name": "Colour field", "desc": "domain-warped soft colour, OS-wallpaper calm"}, {"key": "particles", "name": "Particle field", "desc": "strokes flowing along the galaxy's own structure"}];
+const G=[{"key": "m82", "name": "Cigar Galaxy", "short": "M82", "cat": "NGC 3034", "dist": "12 million light-years", "con": "Ursa Major", "ra": "09h 55m 54s", "dec": "+69\u00b0 40\u2032 51\u2033", "inst": "NIRCam", "src": "https://esawebb.org/images/weic2612a/", "credit": "NASA, ESA, CSA, A. Smercina (STScI), T. Williams (University of Manchester), A. Pagan (STScI)"}, {"key": "phantom", "name": "Phantom Galaxy", "short": "M74", "cat": "NGC 628", "dist": "32 million light-years", "con": "Pisces", "ra": "01h 36m 42s", "dec": "+15\u00b0 47\u2032 00\u2033", "inst": "MIRI + NIRCam", "src": "https://esawebb.org/images/potm2410a/", "credit": "ESA/Webb, NASA & CSA, A. Adamo (Stockholm University) and the FEAST JWST team"}, {"key": "arp107", "name": "Arp 107", "short": "ARP 107", "cat": "", "dist": "465 million light-years", "con": "Leo Minor", "ra": "10h 52m 17s", "dec": "+30\u00b0 03\u2032 51\u2033", "inst": "MIRI + NIRCam", "src": "https://esawebb.org/images/weic2423a/", "credit": "NASA, ESA, CSA, STScI"}, {"key": "twins", "name": "IC 2163 & NGC 2207", "short": "IC 2163", "cat": "", "dist": "120 million light-years", "con": "Canis Major", "ra": "06h 16m 25s", "dec": "\u221221\u00b0 22\u2032 29\u2033", "inst": "JWST", "src": "https://esawebb.org/images/weic2426a/", "credit": "NASA, ESA, CSA, STScI"}, {"key": "penguin", "name": "The Penguin and the Egg", "short": "ARP 142", "cat": "NGC 2936 & NGC 2937", "dist": "326 million light-years", "con": "Hydra", "ra": "09h 37m 43s", "dec": "+02\u00b0 45\u2032 24\u2033", "inst": "MIRI + NIRCam", "src": "https://esawebb.org/images/weic2420a/", "credit": "NASA, ESA, CSA, STScI"}, {"key": "centaurus", "name": "Centaurus A", "short": "CEN A", "cat": "NGC 5128", "dist": "11 million light-years", "con": "Centaurus", "ra": "13h 25m 27s", "dec": "\u221243\u00b0 01\u2032 30\u2033", "inst": "MIRI", "src": "https://esawebb.org/images/weic2615a/", "credit": "NASA, ESA, CSA, STScI, A. Pagan (STScI), J. DePasquale (STScI), M. Garc\u00eda Mar\u00edn (ESA/STScI)"}, {"key": "sombrero", "name": "Sombrero Galaxy", "short": "M104", "cat": "NGC 4594", "dist": "30 million light-years", "con": "Virgo", "ra": "12h 39m 59s", "dec": "\u221211\u00b0 37\u2032 23\u2033", "inst": "JWST", "src": "", "credit": "NASA, ESA, CSA, STScI"}];
+const $=s=>document.querySelector(s);
+let cur={s:"contour",g:"m82"},front=$("#a"),back=$("#b");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function facts(g){
+  const rows=[["Distance",g.dist],["Constellation",g.con],["Right ascension",g.ra],["Declination",g.dec],["Instrument",g.inst]];
+  if(g.cat) rows.unshift(["Catalogue",g.cat]);
+  return rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+}
+function show(s,g){
+  cur={s,g};
+  const st=S.find(x=>x.key===s), ga=G.find(x=>x.key===g), src=`img/${s}/${g}.jpg`;
+  $("#g-name").textContent=ga.name; $("#facts").innerHTML=facts(ga);
+  $("#s-desc").textContent=`${st.name}: ${st.desc}.`; $("#open").href=src;
+  document.querySelectorAll(".galaxies img").forEach(i=>i.src=`img/${s}/${i.dataset.k}.jpg`);
+  document.querySelector(`input[name=style][value=${s}]`).checked=true;
+  document.querySelector(`input[name=galaxy][value=${g}]`).checked=true;
+  if(front.getAttribute("src")===src) return;
+  back.onload=()=>{back.classList.remove("out");front.classList.add("out");[front,back]=[back,front];back.alt="";};
+  back.alt=`${ga.name} as ${st.name.toLowerCase()}`; back.src=src;
+  if(reduce) front.alt=back.alt;
+}
+document.querySelectorAll("input[name=style]").forEach(r=>r.addEventListener("change",()=>show(r.value,cur.g)));
+document.querySelectorAll("input[name=galaxy]").forEach(r=>r.addEventListener("change",()=>show(cur.s,r.value)));
+document.querySelectorAll(".matrix button").forEach(b=>b.addEventListener("click",()=>{show(b.dataset.s,b.dataset.g);$(".stage").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});}));
+show("contour","m82");
+</script>
+</body>
+</html>

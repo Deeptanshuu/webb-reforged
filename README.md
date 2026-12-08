@@ -1,248 +1,183 @@
 <div align="center">
 
-<img src="docs/banner.jpg" alt="Webb Reforged" width="100%">
+<img src="docs/img/banner.jpg" alt="Webb Reforged" width="100%">
 
 <br>
 
-**Turn raw James Webb Space Telescope images into cinematic 5K desktop wallpapers.**<br>
-<sub>No AI, no Photoshop. ~750 lines of NumPy + OpenCV that declutter, recolour, relight and re-sky real Webb data.</sub>
+**Graphic desktop wallpapers from James Webb Space Telescope galaxy images.**<br>
+<sub>Six styles, seven galaxies, 4K. Plain NumPy, OpenCV, Pillow and Matplotlib. No AI.</sub>
 
 <br>
 
-[![Python](https://img.shields.io/badge/python-3.10%2B-0b0b12?style=for-the-badge&logo=python&logoColor=white)](#-quick-start)
-[![OpenCV](https://img.shields.io/badge/OpenCV-NumPy-0b0b12?style=for-the-badge&logo=opencv&logoColor=white)](#-how-it-works)
-[![Wallpapers](https://img.shields.io/badge/wallpapers-5120×2880-ff6a2b?style=for-the-badge)](https://github.com/Deeptanshuu/webb-reforged/releases/latest)
-[![License](https://img.shields.io/badge/code-MIT-6c5cff?style=for-the-badge)](LICENSE)
-
-[**Gallery**](#-gallery) · [**Before / After**](#-before--after) · [**How it works**](#-how-it-works) · [**Quick start**](#-quick-start) · [**Make your own**](#-make-your-own-preset) · [**Credits**](#-credits)
+[**Styles**](#styles) · [**How it works**](#how-it-works) · [**Quick start**](#quick-start) · [**Layout**](#project-layout) · [**Credits**](#credits)
 
 </div>
 
 ---
 
-## ✦ Gallery
+Every wallpaper is drawn from real Webb data: the shapes are the galaxy's own light,
+redrawn as a map, a line plot, a print or a painting. Run `webb render` and you get 42
+images, one per style per galaxy, at 3840 x 2160 (any 16:9 width works).
 
-> Full-resolution **5120 × 2880** files are attached to the [latest release](https://github.com/Deeptanshuu/webb-reforged/releases/latest).
+<img src="docs/img/board.jpg" width="100%">
+
+## Styles
+
+| Style | Key | What it is |
+|---|---|---|
+| [Contour map](#contour-map) | `contour` | isophote lines and tinted bands, printed-map furniture |
+| [Scanlines](#scanlines) | `scanlines` | stacked ridgelines with hidden-line occlusion |
+| [Screen print](#screen-print) | `riso` | three spot inks, misregistered, on paper |
+| [Halftone poster](#halftone-poster) | `halftone` | Swiss poster: dot screen, big type, info row |
+| [Colour field](#colour-field) | `field` | domain-warped soft colour, OS-wallpaper calm |
+| [Particle field](#particle-field) | `particles` | strokes flowing along the galaxy's own structure |
+
+### Contour map
+
+The galaxy's brightness, cleaned of stars and background dots, is drawn as a map: tinted bands between levels, thin lines with every third to fifth one heavier, and a neat-line frame with ticks, a title block and coordinates. Face-on spirals get a light smoothing along circles round the core so the arms join up.
 
 <table>
-<tr>
-<td width="50%"><img src="docs/gallery/sombrero_inferno.jpg"><br><b>Inferno</b> · Sombrero Galaxy (M104)<br><sub><code>ember</code> · tilted, re-skied</sub></td>
-<td width="50%"><img src="docs/gallery/sombrero_horizon.jpg"><br><b>Horizon</b> · Sombrero Galaxy (M104)<br><sub><code>glacier</code> · seen from orbit</sub></td>
-</tr>
-<tr>
-<td><img src="docs/gallery/m82_solar_flare.jpg"><br><b>Solar Flare</b> · Cigar Galaxy (M82)<br><sub><code>electric</code> × <code>fire</code></sub></td>
-<td><img src="docs/gallery/twin_spirals_molten.jpg"><br><b>Molten</b> · IC 2163 & NGC 2207<br><sub><code>violet</code> × <code>lava</code></sub></td>
-</tr>
-<tr>
-<td><img src="docs/gallery/phantom_neon_vortex.jpg"><br><b>Neon Vortex</b> · Phantom Galaxy (M74)<br><sub><code>cyan</code> × <code>magenta</code></sub></td>
-<td><img src="docs/gallery/penguin_aurora.jpg"><br><b>Aurora</b> · the Penguin & the Egg (Arp 142)<br><sub><code>indigo</code> × <code>aurora</code></sub></td>
-</tr>
-<tr>
-<td><img src="docs/gallery/arp107_gold_leaf.jpg"><br><b>Gold Leaf</b> · Arp 107<br><sub><code>sapphire</code> × <code>gold</code></sub></td>
-<td><img src="docs/gallery/centaurus_crimson_eclipse.jpg"><br><b>Crimson Eclipse</b> · Centaurus A<br><sub><code>frost</code> × <code>crimson</code></sub></td>
-</tr>
+<tr><td width="50%"><img src="docs/img/contour/m82.jpg"><br><sub>Cigar Galaxy</sub></td><td width="50%"><img src="docs/img/contour/phantom.jpg"><br><sub>Phantom Galaxy</sub></td></tr>
+<tr><td width="50%"><img src="docs/img/contour/arp107.jpg"><br><sub>Arp 107</sub></td><td width="50%"><img src="docs/img/contour/twins.jpg"><br><sub>IC 2163 & NGC 2207</sub></td></tr>
+<tr><td width="50%"><img src="docs/img/contour/penguin.jpg"><br><sub>The Penguin and the Egg</sub></td><td width="50%"><img src="docs/img/contour/centaurus.jpg"><br><sub>Centaurus A</sub></td></tr>
+<tr><td width="50%"><img src="docs/img/contour/sombrero.jpg"><br><sub>Sombrero Galaxy</sub></td></tr>
 </table>
 
-## ⇄ Before / After
+### Scanlines
 
-Webb composites are breathtaking, but as wallpapers they have two problems: the sky is
-**full of tiny background galaxies** (confetti-coloured dots everywhere), and the colours come
-from **filter assignments**, not art direction. Every image here starts as the real data on
-the left.
+Between 54 and 76 horizontal lines, each lifted by the brightness under it and drawn back to front so nearer lines hide the ones behind. Lines brighten as they rise. Works best on edge-on galaxies.
 
-<img src="docs/before-after/m82_solar_flare.jpg" width="100%">
-<img src="docs/before-after/arp107_gold_leaf.jpg" width="100%">
-<img src="docs/before-after/penguin_aurora.jpg" width="100%">
-<img src="docs/before-after/phantom_neon_vortex.jpg" width="100%">
+<table>
+<tr><td width="50%"><img src="docs/img/scanlines/m82.jpg"><br><sub>Cigar Galaxy</sub></td><td width="50%"><img src="docs/img/scanlines/phantom.jpg"><br><sub>Phantom Galaxy</sub></td></tr>
+<tr><td width="50%"><img src="docs/img/scanlines/arp107.jpg"><br><sub>Arp 107</sub></td><td width="50%"><img src="docs/img/scanlines/twins.jpg"><br><sub>IC 2163 & NGC 2207</sub></td></tr>
+<tr><td width="50%"><img src="docs/img/scanlines/penguin.jpg"><br><sub>The Penguin and the Egg</sub></td><td width="50%"><img src="docs/img/scanlines/centaurus.jpg"><br><sub>Centaurus A</sub></td></tr>
+<tr><td width="50%"><img src="docs/img/scanlines/sombrero.jpg"><br><sub>Sombrero Galaxy</sub></td></tr>
+</table>
 
-<details>
-<summary><b>More comparisons</b></summary>
-<br>
-<img src="docs/before-after/twin_spirals_molten.jpg" width="100%">
-<img src="docs/before-after/centaurus_crimson_eclipse.jpg" width="100%">
-<img src="docs/before-after/sombrero_inferno.jpg" width="100%">
-</details>
+### Screen print
 
-## ⚙ How it works
+The image is split into a structure layer (plume, arms, dust lanes) and a body layer (disk, core glow), each from the galaxy's own colours. They print as flat stencils and halftone tints in three spot inks, slightly out of register, with paper grain, uneven ink and pinholes.
 
-Every preset runs the same six-stage pipeline. Each stage is a plain function over
-`float32` BGR arrays, so you can dump them all with `--stages` and see exactly what happened.
+<table>
+<tr><td width="50%"><img src="docs/img/riso/m82.jpg"><br><sub>Cigar Galaxy</sub></td><td width="50%"><img src="docs/img/riso/phantom.jpg"><br><sub>Phantom Galaxy</sub></td></tr>
+<tr><td width="50%"><img src="docs/img/riso/arp107.jpg"><br><sub>Arp 107</sub></td><td width="50%"><img src="docs/img/riso/twins.jpg"><br><sub>IC 2163 & NGC 2207</sub></td></tr>
+<tr><td width="50%"><img src="docs/img/riso/penguin.jpg"><br><sub>The Penguin and the Egg</sub></td><td width="50%"><img src="docs/img/riso/centaurus.jpg"><br><sub>Centaurus A</sub></td></tr>
+<tr><td width="50%"><img src="docs/img/riso/sombrero.jpg"><br><sub>Sombrero Galaxy</sub></td></tr>
+</table>
+
+### Halftone poster
+
+A Swiss-style poster: two dot screens at different angles, the catalogue name set huge with dots knocked out under the letters, and a row of facts under a rule.
+
+<table>
+<tr><td width="50%"><img src="docs/img/halftone/m82.jpg"><br><sub>Cigar Galaxy</sub></td><td width="50%"><img src="docs/img/halftone/phantom.jpg"><br><sub>Phantom Galaxy</sub></td></tr>
+<tr><td width="50%"><img src="docs/img/halftone/arp107.jpg"><br><sub>Arp 107</sub></td><td width="50%"><img src="docs/img/halftone/twins.jpg"><br><sub>IC 2163 & NGC 2207</sub></td></tr>
+<tr><td width="50%"><img src="docs/img/halftone/penguin.jpg"><br><sub>The Penguin and the Egg</sub></td><td width="50%"><img src="docs/img/halftone/centaurus.jpg"><br><sub>Centaurus A</sub></td></tr>
+<tr><td width="50%"><img src="docs/img/halftone/sombrero.jpg"><br><sub>Sombrero Galaxy</sub></td></tr>
+</table>
+
+### Colour field
+
+The galaxy's light is blurred, swirled and domain-warped into soft colour, with a glow at the core and a calm tinted ground. Hues come from the source, mixed with designed ramps where the source is pale.
+
+<table>
+<tr><td width="50%"><img src="docs/img/field/m82.jpg"><br><sub>Cigar Galaxy</sub></td><td width="50%"><img src="docs/img/field/phantom.jpg"><br><sub>Phantom Galaxy</sub></td></tr>
+<tr><td width="50%"><img src="docs/img/field/arp107.jpg"><br><sub>Arp 107</sub></td><td width="50%"><img src="docs/img/field/twins.jpg"><br><sub>IC 2163 & NGC 2207</sub></td></tr>
+<tr><td width="50%"><img src="docs/img/field/penguin.jpg"><br><sub>The Penguin and the Egg</sub></td><td width="50%"><img src="docs/img/field/centaurus.jpg"><br><sub>Centaurus A</sub></td></tr>
+<tr><td width="50%"><img src="docs/img/field/sombrero.jpg"><br><sub>Sombrero Galaxy</sub></td></tr>
+</table>
+
+### Particle field
+
+About a million short strokes (at 4K) are dropped where the galaxy is bright and pushed along its own structure (a structure-tensor flow field), then accumulated like long-exposure light.
+
+<table>
+<tr><td width="50%"><img src="docs/img/particles/m82.jpg"><br><sub>Cigar Galaxy</sub></td><td width="50%"><img src="docs/img/particles/phantom.jpg"><br><sub>Phantom Galaxy</sub></td></tr>
+<tr><td width="50%"><img src="docs/img/particles/arp107.jpg"><br><sub>Arp 107</sub></td><td width="50%"><img src="docs/img/particles/twins.jpg"><br><sub>IC 2163 & NGC 2207</sub></td></tr>
+<tr><td width="50%"><img src="docs/img/particles/penguin.jpg"><br><sub>The Penguin and the Egg</sub></td><td width="50%"><img src="docs/img/particles/centaurus.jpg"><br><sub>Centaurus A</sub></td></tr>
+<tr><td width="50%"><img src="docs/img/particles/sombrero.jpg"><br><sub>Sombrero Galaxy</sub></td></tr>
+</table>
+
+## How it works
 
 ```mermaid
 flowchart LR
-    A["🔭 Webb JPEG<br/>esawebb.org"] --> B["1 · Frame<br/>16:9 crop, tilt, pad"]
-    B --> C["2 · Declutter<br/>top-hat blob removal"]
-    C --> D["3 · Restyle<br/>dual gradient map"]
-    D --> G(("screen"))
-    E["4 · Sky<br/>fBm nebula + stars<br/>+ Webb spikes"] --> G
-    G --> H["5 · Optics<br/>bloom + anamorphic streak"]
-    H --> I["6 · Grade<br/>S-curve, CA, vignette, grain"]
-    I --> J["🖼 5120×2880"]
+    A[Webb JPEG] --> B[plate: frame 16:9, paint out big stars, fade edges]
+    B --> C1[contour]
+    B --> C2[scanlines]
+    B --> C3[riso]
+    B --> C4[halftone]
+    B --> C5[field]
+    B --> C6[particles]
+    C1 & C2 & C3 & C4 & C5 & C6 --> D[out/style/galaxy.jpg]
 ```
 
-<table>
-<tr>
-<td width="33%"><img src="docs/stages/1-framed.jpg"><br><b>1 · Frame</b></td>
-<td width="33%"><img src="docs/stages/2a-clutter-mask.jpg"><br><b>2 · Find clutter</b> <sub>(red = painted out)</sub></td>
-<td width="33%"><img src="docs/stages/2b-decluttered.jpg"><br><b>2 · Declutter</b></td>
-</tr>
-<tr>
-<td><img src="docs/stages/3-restyled.jpg"><br><b>3 · Restyle</b></td>
-<td><img src="docs/stages/4-sky.jpg"><br><b>4 · Generated sky</b></td>
-<td><img src="docs/stages/6-final.jpg"><br><b>5–6 · Optics + grade</b></td>
-</tr>
-</table>
+- **One core, six styles.** `webb/subjects.py` holds each galaxy's facts and framing.
+  `plate()` crops it to 16:9, paints out the few big spiked foreground stars, and fades
+  the source's own edges so no style draws a hard rectangle. Each style starts from that
+  plate.
+- **Designed on a 1600-px grid.** Every length (line width, dot pitch, font size,
+  blur, stroke length) is multiplied by `Canvas.k = width / 1600`, so a 1600 render and
+  a 3840 render are the same picture.
+- **Per-galaxy tuning.** Each style module starts with a `TUNE` dict: framing, palette or
+  ink set, how the image is split into layers, smoothing. Change a galaxy's look there.
+- **Captions are facts, not decoration.** Names, catalogue numbers, distances,
+  constellations, coordinates and instruments come from each image's esawebb.org page.
 
-### 1 · Frame
-The source is scaled, rotated and positioned so a chosen point lands mid-frame. `cover`
-fills the 16:9 frame; `width` fits the whole galaxy and pads with generated sky, behind a
-feathered alpha, so you never see the edge of the original.
+All 42 render in about 80 seconds on an M-series Mac.
 
-### 2 · Declutter: deleting the confetti
-<img src="docs/stages/declutter-zoom.jpg" width="100%">
-
-A **morphological top-hat** (image minus its opening with a ~60 px disk) keeps only things
-*smaller* than the disk and brighter than their surroundings: stars and distant galaxies,
-not the galaxy itself. It runs on luminance **and** on chroma (`max − min` of RGB), so
-saturated orange specks get caught even when they're dim.
-
-```python
-top  = cv2.morphologyEx(lum,    cv2.MORPH_TOPHAT, disk)
-ctop = cv2.morphologyEx(chroma, cv2.MORPH_TOPHAT, disk)
-blobs = (np.maximum(top, 1.2 * ctop) > 0.022) & (large_scale_light < sky_t)
-```
-
-Three details made this work in practice:
-
-- **Detect at a fixed 1080p.** At 5K, sky noise bridges neighbouring blobs into giant
-  connected regions that fail the *small and compact* test, so nothing gets removed.
-  Downsampling first averages the noise away. The mask is then scaled back up.
-- **Per-blob ellipse stamps.** Each blob is covered by an ellipse about 1.6× its bounding box.
-  Plain dilation leaves faint rings around the bigger galaxies.
-- **Protect zones.** Star-forming knots in a galaxy's arms look *exactly* like background
-  galaxies. Presets can fence off the real structure with ellipses. Outside them, strong
-  blobs are removed even when they sit on a bright halo.
-
-Removed blobs are filled from a dot-free model of the local light (a median-filtered 1/24
-thumbnail, upsampled).
-
-### 3 · Restyle: the dual gradient map
-This is where the look comes from. Each pixel's **luminance** picks a position along a
-palette (black → colour → white, so no tonal detail is lost), and its **warmth**
-`(R − B) / (R + G + B)` blends between a *cool* and a *warm* palette. The image keeps its
-own warm/cool structure, such as M82's blue disk against its orange plumes, but every colour
-now comes from two hand-picked ramps.
-
-```python
-t     = ((lum - sky) / (white - sky)).clip(0, 1) ** gamma
-warm  = smoothstep((warmth - pivot) / span + 0.5)
-color = gradient_map(t, cool_pal) * (1 - warm) + gradient_map(t, warm_pal) * warm
-```
-
-<img src="docs/palettes.png" width="100%">
-
-### 4 · Sky
-- **Nebula:** two fractal-noise (fBm) fields, *domain-warped* by two more noise fields so
-  they curl like gas, then cut with dark dust filaments from a fifth.
-- **Starfield:** three tiers (fine dust, mid-field and a few bright stars) with a power-law
-  brightness spread and stellar colours from K-type gold to O/B blue-white.
-- **Webb diffraction stars:** six spikes at 90°/30°/150° from JWST's hexagonal mirror
-  segments, plus the faint horizontal pair from the secondary-mirror strut. They're placed
-  only where the galaxy is dark.
-
-Stars are dimmed by the subject's brightness, so they sit *behind* the galaxy. The subject
-is then **screen**-blended on top, which adds light the way a projector would.
-
-### 5–6 · Optics & grade
-Three-radius **bloom** (tight halo, soft glow, wide haze) · a hair-thin **anamorphic streak**
-through the core, tinted from the cool palette · filmic **S-curve** and saturation lift ·
-radial **chromatic aberration** · **vignette** · fine **grain**.
-
-### The Sombrero hero pipeline
-<table><tr>
-<td width="50%"><img src="docs/stages/sombrero-1-framed.jpg"><br><sub>input</sub></td>
-<td width="50%"><img src="docs/stages/sombrero-2b-decluttered.jpg"><br><sub>cleaned layer</sub></td>
-</tr></table>
-
-The two Sombrero pieces go further and **rebuild** the scene. Inside the disk, the stray
-dots are found by **hue** (the disk is purple, so green is its weakest channel, while every
-cyan/green/yellow dot has green well above `min(R, B)`). Each dot is repaired by **cloning
-real dust-lane texture** from a sideways offset along the disk, with its low frequencies
-matched to a Telea inpaint. Plain inpainting left flat smudges. Everything outside the
-disk becomes a smooth halo. The cleaned layer is then gradient-mapped, tilted and dropped
-onto a fresh sky, or above a procedural **planet** with a cloud-banded night side and a
-glowing atmospheric limb.
-
-## ▶ Quick start
+## Quick start
 
 ```bash
-git clone https://github.com/Deeptanshuu/webb-reforged && cd webb-reforged
-uv venv && uv pip install -e .        # or: python -m venv .venv && pip install -e .
-
-reforge fetch                          # ~87 MB of originals from esawebb.org → originals/
-reforge render                         # all presets → out/*_5k.jpg  (~12 s each)
+uv sync
+uv run webb fetch            # source images from esawebb.org into originals/
+uv run webb render           # all styles x all galaxies -> out/<style>/<galaxy>.jpg
 ```
+
+The Sombrero has no esawebb.org id in this repo: put the Webb Sombrero image at
+`originals/sombrero_jwst.jpg` yourself.
 
 ```bash
-reforge list                                   # presets and their sources
-reforge render m82_solar_flare --width 3840    # one preset, 4K
-reforge render arp107_gold_leaf --stages stages # dump every pipeline stage
-reforge sombrero my_edge_on_galaxy.jpg --variant horizon
-reforge palettes --out palettes.png
+uv run webb render -s riso halftone -g m82 phantom   # some styles, some galaxies
+uv run webb render --width 5120                      # 5K
+uv run webb board                                    # contact sheet -> out/board.jpg
+uv run webb list                                     # style and galaxy keys
 ```
 
-## ✎ Make your own preset
+Type uses macOS system fonts (Futura, Helvetica, Courier New) and falls back to Pillow's
+default font elsewhere.
 
-Grab any image ID from [esawebb.org/images](https://esawebb.org/images/) and add a `Preset`
-to [`reforge/presets.py`](reforge/presets.py):
-
-```python
-Preset(
-    name="cartwheel_toxic", title="Toxic — Cartwheel Galaxy", source_id="weic2211a",
-    credit="NASA, ESA, CSA, STScI",
-    centre=(0.48, 0.5), angle=-5,           # what lands mid-frame, and the tilt
-    sky_t=0.12,                             # how aggressively to clear the sky
-    cool_pal="indigo", warm_pal="aurora",   # any two names from reforge/palettes.py
-    warm=(0.1, 0.35), gamma=1.2,
-    nebula=0.3, flare=(0.48, 0.5), seed=9,
-)
-```
-
-Then run `reforge fetch cartwheel_toxic && reforge render cartwheel_toxic --stages stages`
-and tune from the stage dumps. New palettes are just lists of `(position, (R, G, B))` stops.
-
-## ▤ Project layout
+## Project layout
 
 ```
-reforge/
-├── cli.py         reforge fetch | render | sombrero | palettes | list
-├── presets.py     one dataclass per wallpaper: framing, palettes, sky, flare
-├── pipeline.py    frame → declutter → restyle → sky → optics → grade
-├── declutter.py   top-hat blob detection, protect zones, paint-out
-├── palettes.py    gradient-map palettes + gradient_map()
-├── sky.py         fBm noise, domain-warped nebulae, starfield, Webb spikes
-├── optics.py      screen, bloom, anamorphic streak, grade, CA, vignette, grain
-└── sombrero.py    hero pipeline: texture-cloning cleanup + planet horizon
+webb/
+├── cli.py          webb list | fetch | render | board
+├── subjects.py     the seven galaxies: facts, framing, star paint-out, plate()
+├── canvas.py       design grid, colour, noise and type helpers
+└── styles/
+    ├── contour.py     contour map
+    ├── scanlines.py   ridgelines
+    ├── riso.py        screen print (halftone.py reuses its layer split and inks)
+    ├── halftone.py    Swiss halftone poster
+    ├── field.py       colour field
+    └── particles.py   particle field (reuses field.py colour ramps)
 ```
 
-## ★ Credits
+## Credits
 
 All source imagery comes from the **NASA/ESA/CSA James Webb Space Telescope** via
-[ESA/Webb](https://esawebb.org/copyright/) under **CC BY 4.0**. The wallpapers are
-artistic reinterpretations, **not scientifically accurate** representations. Colours,
-stars, nebulae and the planet are invented.
+[ESA/Webb](https://esawebb.org/copyright/) under **CC BY 4.0**. The wallpapers are artistic
+reinterpretations, not scientific images.
 
-| Wallpaper | Source | Credit |
+| Galaxy | Source | Credit |
 |---|---|---|
-| Solar Flare | [weic2612a](https://esawebb.org/images/weic2612a/) | NASA, ESA, CSA, A. Smercina (STScI), T. Williams (Univ. of Manchester), A. Pagan (STScI) |
-| Neon Vortex | [potm2410a](https://esawebb.org/images/potm2410a/) | ESA/Webb, NASA & CSA, A. Adamo (Stockholm University) and the FEAST JWST team |
-| Gold Leaf | [weic2423a](https://esawebb.org/images/weic2423a/) | NASA, ESA, CSA, STScI |
-| Molten | [weic2426a](https://esawebb.org/images/weic2426a/) | NASA, ESA, CSA, STScI |
-| Aurora | [weic2420a](https://esawebb.org/images/weic2420a/) | NASA, ESA, CSA, STScI |
-| Crimson Eclipse | [weic2615a](https://esawebb.org/images/weic2615a/) | NASA, ESA, CSA, STScI, A. Pagan, J. DePasquale, M. García Marín |
-| Inferno, Horizon | Sombrero Galaxy (M104), Webb NIRCam | NASA, ESA, CSA, STScI |
+| Cigar Galaxy | [weic2612a](https://esawebb.org/images/weic2612a/) | NASA, ESA, CSA, A. Smercina (STScI), T. Williams (University of Manchester), A. Pagan (STScI) |
+| Phantom Galaxy | [potm2410a](https://esawebb.org/images/potm2410a/) | ESA/Webb, NASA & CSA, A. Adamo (Stockholm University) and the FEAST JWST team |
+| Arp 107 | [weic2423a](https://esawebb.org/images/weic2423a/) | NASA, ESA, CSA, STScI |
+| IC 2163 & NGC 2207 | [weic2426a](https://esawebb.org/images/weic2426a/) | NASA, ESA, CSA, STScI |
+| The Penguin and the Egg | [weic2420a](https://esawebb.org/images/weic2420a/) | NASA, ESA, CSA, STScI |
+| Centaurus A | [weic2615a](https://esawebb.org/images/weic2615a/) | NASA, ESA, CSA, STScI, A. Pagan (STScI), J. DePasquale (STScI), M. García Marín (ESA/STScI) |
+| Sombrero Galaxy | Webb image of M104 | NASA, ESA, CSA, STScI |
 
-**Code:** [MIT](LICENSE). **Wallpapers:** CC BY 4.0, so please keep the credit line above
-if you share them.
-
-<div align="center"><br><sub>made with ☕, NumPy and a lot of staring at galaxies</sub></div>
+**Code:** [MIT](LICENSE). **Wallpapers:** CC BY 4.0, so please keep the credit line above if you
+share them.

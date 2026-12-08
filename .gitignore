@@ -1,7 +1,8 @@
 # source images and renders (large; fetch / render them locally)
-/originals/
+/originals
 /out/
 /stages/
+/experiments/
 *.part
 
 # python
