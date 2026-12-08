@@ -128,21 +128,35 @@ All 42 render in about 80 seconds on an M-series Mac.
 
 ## Quick start
 
-```bash
-uv sync
-uv run webb fetch            # source images from esawebb.org into originals/
-uv run webb render           # all styles x all galaxies -> out/<style>/<galaxy>.jpg
-```
-
-The Sombrero has no esawebb.org id in this repo: put the Webb Sombrero image at
-`originals/sombrero_jwst.jpg` yourself.
+Install the `webb` command (needs [uv](https://docs.astral.sh/uv/)):
 
 ```bash
-uv run webb render -s riso halftone -g m82 phantom   # some styles, some galaxies
-uv run webb render --width 5120                      # 5K
-uv run webb board                                    # contact sheet -> out/board.jpg
-uv run webb list                                     # style and galaxy keys
+uv tool install git+https://github.com/Deeptanshuu/webb-reforged
 ```
+
+Just want one on your desktop? This downloads a finished 4K wallpaper from the
+[release](https://github.com/Deeptanshuu/webb-reforged/releases/tag/v2.0) into
+`~/Pictures/Webb Reforged/` and sets it (macOS, Windows, GNOME):
+
+```bash
+webb wallpaper                  # random galaxy, random style
+webb wallpaper phantom riso     # a chosen one
+webb wallpaper sombrero --no-set
+```
+
+Or draw them yourself. `render` downloads the source images it needs into
+`~/.cache/webb-reforged/originals/` (or `./originals/` if that folder exists), then keeps
+going past any wallpaper that fails and lists the failures at the end:
+
+```bash
+webb render                                      # all 42 -> out/<style>/<galaxy>.jpg, 4K
+webb render -s riso halftone -g m82 phantom      # some styles, some galaxies
+webb render --width 5120                         # 5K
+webb board                                       # contact sheet -> out/board.jpg
+webb list                                        # style and galaxy keys
+```
+
+Working on the code itself: clone the repo and use `uv run webb ...` instead.
 
 Type uses macOS system fonts (Futura, Helvetica, Courier New) and falls back to Pillow's
 default font elsewhere.

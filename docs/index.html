@@ -200,14 +200,14 @@ dd{padding-left:16px;text-align:right}
     </section>
 
     <section class="sect" id="render">
-      <div class="lab">[ render them yourself ]</div>
+      <div class="lab">[ the command-line tool ]</div>
       <h2>Render</h2>
-      <p>The previews here are 1280 px wide. The command-line tool fetches the Webb images and draws the full set at 4K, or any 16:9 size, in about 80 seconds on an M-series Mac. Each style keeps a tuning table per galaxy in <code class="lab">webb/styles/</code>.</p>
+      <p>One command puts a finished 4K wallpaper on your desktop. Or draw them yourself: <code class="lab">webb render</code> fetches the Webb images and draws all 42 at 4K, or any 16:9 size, in about 80 seconds on an M-series Mac. Each style keeps a tuning table per galaxy in <code class="lab">webb/styles/</code>.</p>
       <div class="steps">
-<div class="tile pale step"><span class="n">1</span><h3>clone</h3><code>git clone https://github.com/Deeptanshuu/webb-reforged</code><button class="lab copy" type="button" data-cmd="git clone https://github.com/Deeptanshuu/webb-reforged">copy [+]</button></div>
-<div class="tile pale step"><span class="n">2</span><h3>fetch</h3><code>uv sync &amp;&amp; uv run webb fetch</code><button class="lab copy" type="button" data-cmd="uv sync &amp;&amp; uv run webb fetch">copy [+]</button></div>
-<div class="tile pale step"><span class="n">3</span><h3>render</h3><code>uv run webb render</code><button class="lab copy" type="button" data-cmd="uv run webb render">copy [+]</button></div>
-<div class="tile pale step"><span class="n">4</span><h3>any size</h3><code>uv run webb render -s riso -g phantom --width 5120</code><button class="lab copy" type="button" data-cmd="uv run webb render -s riso -g phantom --width 5120">copy [+]</button></div>
+<div class="tile pale step"><span class="n">1</span><h3>install</h3><code>uv tool install git+https://github.com/Deeptanshuu/webb-reforged</code><button class="lab copy" type="button" data-cmd="uv tool install git+https://github.com/Deeptanshuu/webb-reforged">copy [+]</button></div>
+<div class="tile pale step"><span class="n">2</span><h3>set one</h3><code>webb wallpaper phantom riso</code><button class="lab copy" type="button" data-cmd="webb wallpaper phantom riso">copy [+]</button></div>
+<div class="tile pale step"><span class="n">3</span><h3>render all</h3><code>webb render</code><button class="lab copy" type="button" data-cmd="webb render">copy [+]</button></div>
+<div class="tile pale step"><span class="n">4</span><h3>any size</h3><code>webb render -s riso -g phantom --width 5120</code><button class="lab copy" type="button" data-cmd="webb render -s riso -g phantom --width 5120">copy [+]</button></div>
       </div>
     </section>
 

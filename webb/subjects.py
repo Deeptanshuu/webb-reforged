@@ -14,6 +14,8 @@ import cv2
 import numpy as np
 
 ESA_WEBB = "https://esawebb.org/media/archives/images/large/{id}.jpg"
+# Sources that are not on esawebb.org are mirrored on the project's release.
+MIRROR = "https://github.com/Deeptanshuu/webb-reforged/releases/download/v2.0/source-{file}"
 
 
 @dataclass(frozen=True)
@@ -30,6 +32,7 @@ class Subject:
     file: str                  # filename inside the originals folder
     credit: str
     esa_id: str = ""           # esawebb.org id, for `webb fetch`
+    mirrored: bool = False     # no esawebb.org id: fetch from the release mirror instead
     reduce: int = 1            # JPEG decode reduction for huge sources (1, 2, 4, 8)
     centre: tuple[float, float] = (0.5, 0.5)
     crop: float = 1.0          # 16:9 crop width as a fraction of source width (>1 pads)
@@ -38,7 +41,9 @@ class Subject:
 
     @property
     def url(self) -> str:
-        return ESA_WEBB.format(id=self.esa_id) if self.esa_id else ""
+        if self.esa_id:
+            return ESA_WEBB.format(id=self.esa_id)
+        return MIRROR.format(file=self.file) if self.mirrored else ""
 
 
 SUBJECTS: dict[str, Subject] = {s.key: s for s in [
@@ -71,7 +76,7 @@ SUBJECTS: dict[str, Subject] = {s.key: s for s in [
             esa_id="weic2615a", centre=(0.5, 0.42), crop=1.0),
     Subject("sombrero", "M104", "Sombrero Galaxy", "NGC 4594", "Virgo", "30 million light-years",
             "12h 39m 59s", "−11° 37′ 23″", "JWST", "sombrero_jwst.jpg",
-            "NASA, ESA, CSA, STScI", centre=(0.5, 0.5), crop=1.0,
+            "NASA, ESA, CSA, STScI", mirrored=True, centre=(0.5, 0.5), crop=1.0,
             stars=((0.89, 0.915, 0.009),)),
 ]}
 
@@ -91,7 +96,8 @@ def source(key: str, originals: str = "originals") -> np.ndarray:
     path = Path(originals) / s.file
     im = cv2.imread(str(path), _FLAGS[s.reduce])
     if im is None:
-        raise FileNotFoundError(f"{path} (run `webb fetch` or put the file there)")
+        why = "could not be read (delete it and run" if path.exists() else "is missing (run"
+        raise FileNotFoundError(f"{path} {why} `webb fetch {key}`)")
     h, w = im.shape[:2]
     for x, y, r in s.stars:
         R = int(r * w)

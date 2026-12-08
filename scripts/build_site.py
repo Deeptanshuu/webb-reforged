@@ -43,10 +43,10 @@ rows = "\n".join(
     for gi, g in enumerate(subs))
 
 STEPS = [
-    ("clone", "git clone https://github.com/Deeptanshuu/webb-reforged"),
-    ("fetch", "uv sync && uv run webb fetch"),
-    ("render", "uv run webb render"),
-    ("any size", "uv run webb render -s riso -g phantom --width 5120"),
+    ("install", "uv tool install git+https://github.com/Deeptanshuu/webb-reforged"),
+    ("set one", "webb wallpaper phantom riso"),
+    ("render all", "webb render"),
+    ("any size", "webb render -s riso -g phantom --width 5120"),
 ]
 steps = "\n".join(
     f'<div class="tile pale step"><span class="n">{i}</span><h3>{e(t)}</h3>'
@@ -358,9 +358,9 @@ PAGE = f"""<!doctype html>
     </section>
 
     <section class="sect" id="render">
-      <div class="lab">[ render them yourself ]</div>
+      <div class="lab">[ the command-line tool ]</div>
       <h2>Render</h2>
-      <p>The previews here are 1280 px wide. The command-line tool fetches the Webb images and draws the full set at 4K, or any 16:9 size, in about 80 seconds on an M-series Mac. Each style keeps a tuning table per galaxy in <code class="lab">webb/styles/</code>.</p>
+      <p>One command puts a finished 4K wallpaper on your desktop. Or draw them yourself: <code class="lab">webb render</code> fetches the Webb images and draws all 42 at 4K, or any 16:9 size, in about 80 seconds on an M-series Mac. Each style keeps a tuning table per galaxy in <code class="lab">webb/styles/</code>.</p>
       <div class="steps">
 {steps}
       </div>
