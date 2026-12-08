@@ -2,9 +2,10 @@
 
     uv run python scripts/build_site.py
 
-Look and feel follow the deeptanshu.tech taste: Instrument Serif titles, Geist text,
-JetBrains Mono for commands, white-alpha ink on #09090a, hairlines, no pills or panels,
-colour only in the art.
+The look mixes two tastes kept in taste/: press (black page, bone ink, a sliding shelf of
+condensed serif titles, typed lowercase mono labels, dotted rules) and teenage (pale spec
+tile beside the art, 2px black seams, thin Inter, numbered tabs, one small green tag).
+Colour lives only in the art and that one tag.
 """
 from __future__ import annotations
 
@@ -17,166 +18,249 @@ from webb.subjects import SUBJECTS
 
 ROOT = Path(__file__).resolve().parents[1]
 e = html.escape
+REPO = "https://github.com/Deeptanshuu/webb-reforged"
 
 styles = [{"key": k, "name": n, "desc": d} for k, (_, n, d) in STYLES.items()]
 subs = [{"key": s.key, "name": s.name, "cat": s.catalogue, "dist": s.distance, "con": s.constellation,
          "ra": s.ra, "dec": s.dec, "inst": s.instrument} for s in SUBJECTS.values()]
+NS = len(styles)
 
-style_tabs = "\n".join(
-    f'<label><input type="radio" name="style" value="{s["key"]}"{" checked" if i == 0 else ""}>'
-    f'<span>{e(s["name"])}</span></label>' for i, s in enumerate(styles))
-galaxy_picks = "\n".join(
-    f'<label><input type="radio" name="galaxy" value="{s["key"]}"{" checked" if i == 0 else ""}>'
-    f'<img src="img/contour/{s["key"]}.jpg" alt="" loading="lazy" width="1280" height="720" data-k="{s["key"]}">'
-    f'<span>{e(s["name"])}</span></label>' for i, s in enumerate(subs))
-matrix_head = '<tr><th scope="col"><span class="sr">Style</span></th>' + "".join(
-    f'<th scope="col">{e(s["name"])}</th>' for s in subs) + "</tr>"
-matrix_rows = "\n".join(
-    f'<tr><th scope="row">{e(st["name"])}</th>' + "".join(
-        f'<td><button type="button" data-s="{st["key"]}" data-g="{s["key"]}" '
-        f'aria-label="Show {e(s["name"])} as {e(st["name"].lower())}">'
-        f'<img src="img/{st["key"]}/{s["key"]}.jpg" alt="" loading="lazy" width="1280" height="720"></button></td>'
-        for s in subs) + "</tr>" for st in styles)
-credit_rows = "\n".join(
+
+def no(gi: int, si: int) -> str:
+    return f"{gi * NS + si + 1:02d}"
+
+
+rows = "\n".join(
+    f'<article class="row" data-row="{gi}"><header><h3>{e(g["name"])}</h3>'
+    f'<span class="lab">{e(g["con"].lower())}, {e(g["dist"])}</span></header>'
+    f'<div class="grid">' + "".join(
+        f'<button class="tile pick" type="button" data-g="{gi}" data-s="{si}" '
+        f'aria-label="{e(g["name"])}, {e(st["name"].lower())}">'
+        f'<img src="img/{st["key"]}/{g["key"]}.jpg" alt="" loading="lazy" width="1280" height="720">'
+        f'<span class="n">{no(gi, si)}</span><span class="s">{e(st["name"].lower())}</span></button>'
+        for si, st in enumerate(styles)) + "</div></article>"
+    for gi, g in enumerate(subs))
+
+STEPS = [
+    ("clone", "git clone https://github.com/Deeptanshuu/webb-reforged"),
+    ("fetch", "uv sync && uv run webb fetch"),
+    ("render", "uv run webb render"),
+    ("any size", "uv run webb render -s riso -g phantom --width 5120"),
+]
+steps = "\n".join(
+    f'<div class="tile pale step"><span class="n">{i}</span><h3>{e(t)}</h3>'
+    f'<code>{e(c)}</code><button class="lab copy" type="button" data-cmd="{e(c)}">copy [+]</button></div>'
+    for i, (t, c) in enumerate(STEPS, 1))
+
+credits = "\n".join(
     f'<div class="crow"><div class="cname">{e(s.name)}</div><div class="cbody">{e(s.credit)}'
-    + (f' <a class="inline" href="https://esawebb.org/images/{s.esa_id}/">{s.esa_id}</a>' if s.esa_id else "")
+    + (f' <a class="lab" href="https://esawebb.org/images/{s.esa_id}/">[{s.esa_id}]</a>' if s.esa_id else "")
     + "</div></div>" for s in SUBJECTS.values())
 
-COMMANDS = [
-    "git clone https://github.com/Deeptanshuu/webb-reforged",
-    "uv sync && uv run webb fetch",
-    "uv run webb render",
-    "uv run webb render -s riso -g phantom --width 5120",
-]
-commands = "\n".join(
-    f'<li><button class="command" type="button" data-cmd="{e(c)}"><span class="prompt">$</span>'
-    f'<span class="cmd">{e(c)}</span><span class="hint">copy</span></button></li>' for c in COMMANDS)
-
 CSS = """
-:root{--ground:#09090a;--ink:#fafafa;--ink-92:rgba(255,255,255,.92);--ink-78:rgba(255,255,255,.78);
---ink-66:rgba(255,255,255,.66);--ink-62:rgba(255,255,255,.62);--ink-50:rgba(255,255,255,.5);
---line:rgba(255,255,255,.11);--hair:rgba(255,255,255,.08);--radius:4px;
---sans:"Geist",system-ui,sans-serif;--serif:"Instrument Serif",Georgia,serif;
---mono:"JetBrains Mono",ui-monospace,monospace;--ease:cubic-bezier(.22,1,.36,1);
---gut:38px;--wide:1240px}
+:root{--ground:#000;--ink:#f7f7ef;--ink-soft:rgb(247 247 239/.78);--ink-dim:rgb(247 247 239/.6);
+--line:rgb(247 247 239/.52);--line-soft:rgb(247 247 239/.35);
+--tile:#d3d4d7;--ink-tile:#272727;--mark:#006837;--seam:2px;--radius:8px;
+--display:"Instrument Serif","Times New Roman",serif;--sans:"Inter","Helvetica Neue",Arial,sans-serif;
+--mono:"Roboto Mono",ui-monospace,monospace;--ease:ease-in-out;--pad:16px}
 *{box-sizing:border-box}
-html{background:var(--ground);color:var(--ink);font:400 15px/25.5px var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-body{margin:0}
-img{display:block;max-width:100%;height:auto}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.col{max-width:calc(var(--wide) + 2*var(--gut));margin:0 auto;padding:0 var(--gut)}
-.wide{max-width:calc(var(--wide) + 2*var(--gut));margin:0 auto;padding:0 var(--gut)}
-.inline{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.28);transition:border-color .2s ease}
-.inline:hover,.inline:focus-visible{border-bottom-color:rgba(255,255,255,.85)}
-:focus-visible{outline:1px solid rgba(255,255,255,.5);outline-offset:4px}
-/* header */
-.bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 24px;height:auto;min-height:64px}
-.brand{font:400 22px/24px var(--serif);letter-spacing:-.005em;color:var(--ink);text-decoration:none}
-.nav{margin-left:auto;display:flex;align-items:center;gap:24px;font:500 14.5px/18px var(--sans)}
-.nav a{position:relative;white-space:nowrap;color:var(--ink-62);text-decoration:none;padding-bottom:3px;transition:color .18s ease}
-.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(255,255,255,.55);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
-.nav a:hover,.nav a:focus-visible{color:#fff}
-.nav a:hover::after,.nav a:focus-visible::after{transform:scaleX(1)}
-/* intro */
-h1{font:400 76px/74.5px var(--serif);letter-spacing:-.025em;margin:72px 0 0;max-width:13ch}
-.intro{margin:22px 0 0;max-width:52ch;font-size:17px;line-height:29.75px;color:rgba(255,255,255,.76)}
-/* viewer */
-.stage{margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr) 272px;gap:38px;align-items:start}
-.view{position:relative;aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;background:#161616}
-.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s var(--ease)}
-.view img.out{opacity:0}
-.side h2{font:400 34px/37.4px var(--serif);letter-spacing:-.005em;margin:0}
-.side .sdesc{margin:10px 0 0;color:var(--ink-66)}
-.facts{margin:22px 0 0;font-size:13px;line-height:19.5px;font-variant-numeric:tabular-nums}
-.facts div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid rgba(255,255,255,.06)}
-.facts dt{color:var(--ink-50)} .facts dd{margin:0;color:var(--ink-92);text-align:right}
-.side .open{margin:18px 0 0;font-size:13px;line-height:19.5px;color:var(--ink-50)}
-/* pickers */
-.label{display:flex;align-items:center;gap:10px;font-size:13px;line-height:19.5px;color:rgba(255,255,255,.46);margin:0 0 14px}
-.label::after{content:"";flex:1;height:1px;background:var(--hair)}
-fieldset{border:0;margin:0;padding:0;min-width:0}
-legend{padding:0;width:100%}
-.styles{margin-top:34px}
-.tabs{display:flex;flex-wrap:wrap;gap:6px 22px}
-.tabs label{position:relative;cursor:pointer}
-.tabs input,.picks input{position:absolute;opacity:0;pointer-events:none}
-.tabs span{display:block;padding:0 0 3px;border-bottom:1px solid transparent;font-size:15px;line-height:22.5px;color:rgba(255,255,255,.45);transition:color .15s ease,border-color .15s ease}
-.tabs label:hover span{color:#fff}
-.tabs input:checked+span{color:var(--ink-92);border-bottom-color:rgba(255,255,255,.5)}
-.tabs input:focus-visible+span,.picks input:focus-visible~img{outline:1px solid rgba(255,255,255,.5);outline-offset:4px}
-.galaxies{margin-top:30px}
-.picks{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px}
-.picks label{cursor:pointer}
-.picks img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:2px;opacity:.5;transition:opacity .2s ease}
-.picks label:hover img{opacity:.85}
-.picks input:checked~img{opacity:1}
-.picks span{display:inline-block;margin-top:8px;font-size:13px;line-height:18px;color:rgba(255,255,255,.46);transition:color .18s ease}
-.picks span{background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;background-position:0 100%;background-size:0 1px;transition:background-size .4s var(--ease),color .18s ease}
-.picks label:hover span{color:#fff}
-.picks input:checked~span{color:var(--ink-92);background-size:100% 1px}
-/* sections */
-section.col,section.wide{margin:84px auto 0}
-section h2{font:400 44px/46.2px var(--serif);letter-spacing:-.01em;margin:0}
-section .lead{margin:16px 0 0;max-width:56ch;font-size:17px;line-height:29.75px;color:rgba(255,255,255,.76)}
-.matrix{margin-top:34px;overflow-x:auto}
-.matrix table{border-collapse:separate;border-spacing:8px;min-width:1080px;width:calc(100% + 16px);margin:-8px}
-.matrix th{font-weight:400;text-align:left;font-size:13px;line-height:18px;color:rgba(255,255,255,.46);vertical-align:bottom;padding-bottom:2px}
-.matrix th[scope=row]{width:124px;vertical-align:middle;color:var(--ink-78);font-size:13px}
-.matrix button{display:block;width:100%;padding:0;border:0;background:#161616;border-radius:2px;overflow:hidden;cursor:pointer}
-.matrix button img{width:100%;transition:opacity .2s ease}
-.matrix button:hover img{opacity:.8}
-.commands{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:12px}
-.command{display:inline-flex;align-items:baseline;gap:8px;padding:0;border:0;background:none;font:400 12px/18px var(--mono);letter-spacing:.03em;color:rgba(255,255,255,.62);cursor:pointer;text-align:left;transition:color .15s ease}
-.command:hover,.command:focus-visible{color:#fff}
-.command:active{color:var(--ink-78)}
-.command .prompt,.command .hint{color:rgba(255,255,255,.28)}
-.command .hint{min-width:6ch}
-.note{margin:26px 0 0;max-width:62ch;color:var(--ink-66)}
-code{font:400 13px/1 var(--mono);color:var(--ink-78)}
-.crows{margin-top:30px;max-width:880px;border-top:1px solid var(--hair)}
-.crow{display:grid;grid-template-columns:200px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px;line-height:19.5px}
-.cname{color:var(--ink-92)} .cbody{color:rgba(255,255,255,.55)}
-footer.col{margin:84px auto 48px;font-size:13px;line-height:19.5px;color:var(--ink-50)}
-@media (max-width:1040px){.stage{grid-template-columns:1fr}.picks{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media (max-width:600px){:root{--gut:20px}h1{font-size:52px;line-height:52px}section h2{font-size:32px;line-height:33.6px}
-.intro,section .lead{font-size:15px;line-height:26.25px}.picks{grid-template-columns:repeat(2,minmax(0,1fr))}
-.crow{grid-template-columns:1fr;gap:2px}.nav{margin-left:0}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+html{background:var(--ground);scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);font:300 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a,button{color:inherit;font:inherit;letter-spacing:inherit}
+a{text-decoration:none}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+img{display:block}
+:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.pale :focus-visible{outline-color:var(--ink-tile)}
+.page{padding:0 var(--pad)}
+.lab{font:400 12px/1.3 var(--mono);letter-spacing:-.01em;color:var(--ink-dim)}
+a.lab,button.lab{transition:opacity .14s ease}
+a.lab:hover,button.lab:hover{opacity:.6}
+
+/* bar: typed wordmark over one solid rule */
+.bar{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0 9px;border-bottom:1px solid var(--ink)}
+.mark{font:400 17px/1 var(--mono);letter-spacing:.02em}
+.bar nav{display:flex;gap:20px}
+.bar nav a{color:var(--ink-soft)}
+
+/* shelf: galaxies as titles, the chosen one roman, the rest italic */
+.shelf{margin:14px calc(-1*var(--pad)) 12px;overflow:hidden}
+.track{display:flex;gap:54px;width:max-content;white-space:nowrap;font:400 52.6px/1.12 var(--display);letter-spacing:-.03em;transition:transform .5s var(--ease);will-change:transform}
+.track button{font-style:italic;color:var(--ink-dim);transition:color .5s var(--ease)}
+.track button[aria-current="true"]{font-style:normal;color:var(--ink)}
+.track button:hover{color:var(--ink)}
+.track button:focus-visible{outline-offset:-1px}
+sup.note{font:400 12px/1 var(--mono);letter-spacing:-.01em;color:var(--ink-soft);vertical-align:30px;margin-left:8px}
+
+/* sheet: the wallpaper as a tile, a pale spec tile beside it */
+.tile{position:relative;border-radius:var(--radius);overflow:hidden;background:#0a0a0a}
+.pale{background:linear-gradient(135deg,#dedee1 0%,var(--tile) 55%,#cfd0d3 100%);color:var(--ink-tile)}
+.n{position:absolute;top:0;right:18px;padding:12px 6px 4px;border-radius:0 0 3px 3px;background:var(--ground);color:var(--ink);font:100 19px/22px var(--sans);font-variant-numeric:tabular-nums}
+.sheet{display:grid;grid-template-columns:73fr 27fr;gap:var(--seam)}
+.art{aspect-ratio:16/9}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#hero{animation:fade 1.6s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.spec{display:flex;flex-direction:column;min-width:0;padding:20px 22px 20px;background-color:var(--tile)}
+.spec .n{background:var(--mark);color:#fff;font-size:15px;line-height:18px;padding:10px 7px 4px}
+.spec h2{margin:0 92px 10px 0;font:100 27px/31px var(--sans)}
+.spec .desc{margin:0 0 16px;font:300 13px/18px var(--sans);max-width:34ch}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;font:100 13px/15px var(--sans)}
+dt,dd{margin:0;padding:7px 0;border-top:1px solid rgb(39 39 39/.3)}
+dd{text-align:right;font-weight:300}
+.go{margin-top:auto;padding-top:16px;display:flex;justify-content:space-between;gap:12px;font:300 14px/20px var(--sans)}
+.go a{border-bottom:1px solid currentColor}
+.go span{opacity:.7}
+
+/* strip: the same galaxy in all six styles, numbered */
+.strip{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--seam);margin-top:var(--seam)}
+.strip button{display:block;min-width:0}
+.strip .tile{display:block;aspect-ratio:16/9}
+.strip img,.pick img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .14s ease}
+.strip .n,.pick .n{right:10px;padding:7px 5px 3px;font-size:13px;line-height:16px}
+.strip .cap{display:block;padding:7px 0 0 2px;font:100 13px/15px var(--sans);color:var(--ink-soft)}
+.strip button[aria-pressed="true"] .cap{font-weight:300;color:var(--ink)}
+.strip button:not([aria-pressed="true"]) img{opacity:.72}
+.strip button:hover img{opacity:1}
+
+/* sections: rule, typed label, one large serif word, a short paragraph */
+.sect{margin-top:140px;padding-top:9px;border-top:1px solid var(--line-soft);scroll-margin-top:12px}
+.sect h2{margin:22px 0 0 -4px;font:400 clamp(72px,10vw,144px)/1 var(--display);letter-spacing:-.03em}
+.sect>p{margin:20px 0 0;max-width:520px;color:var(--ink-soft)}
+
+/* catalogue: per galaxy a serif title, then six numbered tiles */
+.row{margin-top:44px;padding-top:12px;border-top:1px dotted var(--line)}
+.row header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:12px}
+.row h3{margin:0;font:italic 400 44px/1.1 var(--display);letter-spacing:-.03em;color:var(--ink-dim);transition:color .5s var(--ease)}
+.row.on h3{font-style:normal;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--seam)}
+.pick{display:block;aspect-ratio:16/9;transition:transform .2s ease-in}
+.pick:active{transform:scale(.985)}
+.pick:hover img{opacity:.85}
+.pick .s{position:absolute;left:0;bottom:0;padding:4px 8px 5px 10px;border-radius:0 3px 0 0;background:var(--ground);font:100 13px/15px var(--sans)}
+.pick.on .n{background:var(--mark);color:#fff}
+
+/* render: four pale numbered tiles */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--seam);margin-top:44px}
+.step{min-height:220px;padding:20px 22px;display:flex;flex-direction:column}
+.step .n{background:none;color:var(--ink-tile);padding:18px 0 0;right:22px}
+.step h3{margin:0 40px 0 0;font:100 27px/31px var(--sans)}
+.step code{display:block;margin-top:auto;font:400 13px/1.5 var(--mono);letter-spacing:-.03em;overflow-wrap:anywhere}
+.step .copy{margin-top:12px;align-self:flex-start;color:var(--ink-tile)}
+
+/* credits: typed rows between dotted rules */
+.crows{margin-top:44px;max-width:900px;border-top:1px dotted var(--line)}
+.crow{display:grid;grid-template-columns:240px 1fr;gap:16px;padding:10px 4px;border-bottom:1px dotted var(--line);font-size:14px;line-height:1.45}
+.cname{font:400 22px/1.1 var(--display);letter-spacing:-.01em}
+.cbody{color:var(--ink-soft)}
+
+.foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:140px;padding:20px 0 24px;border-top:1px dotted var(--line)}
+.foot p{margin:0;font-size:14px;line-height:1.45;max-width:480px;color:var(--ink-soft)}
+.foot p a{text-decoration:underline;text-underline-offset:2px}
+.foot .lab{text-align:right}
+
+@media (max-width:1100px){
+.sheet{grid-template-columns:1fr}.spec h2{margin-right:110px}
+.spec .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.strip,.grid{grid-template-columns:repeat(3,1fr)}.strip{row-gap:10px}
+.steps{grid-template-columns:repeat(2,1fr)}.sect{margin-top:100px}}
+@media (max-width:640px){
+.bar nav a:first-child{display:none}
+.track{font-size:40px;gap:36px}sup.note{vertical-align:22px}
+.spec .cols{grid-template-columns:1fr}
+.strip,.grid{grid-template-columns:repeat(2,1fr)}
+.row header{flex-direction:column;gap:4px}.row h3{font-size:36px}
+.steps{grid-template-columns:1fr}.step{min-height:170px}
+.crow{grid-template-columns:1fr;gap:4px}
+.foot{flex-direction:column;align-items:flex-start}.foot .lab{text-align:left}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}
+*,*::before,*::after{transition:none!important;animation:none!important}}
 """
 
 JS = """
-const $=s=>document.querySelector(s);
-let cur={s:"contour",g:"m82"},front=$("#a"),back=$("#b");
-const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-function facts(g){
-  const rows=[["Distance",g.dist],["Constellation",g.con],["Right ascension",g.ra],["Declination",g.dec],["Instrument",g.inst]];
-  if(g.cat) rows.unshift(["Catalogue",g.cat]);
-  return rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
-}
-function show(s,g){
-  cur={s,g};
-  const st=S.find(x=>x.key===s), ga=G.find(x=>x.key===g), src=`img/${s}/${g}.jpg`;
-  $("#g-name").textContent=ga.name; $("#facts").innerHTML=facts(ga);
-  $("#s-desc").textContent=`${st.name}: ${st.desc}.`; $("#open").href=src;
-  document.querySelectorAll(".picks img").forEach(i=>i.src=`img/${s}/${i.dataset.k}.jpg`);
-  document.querySelector(`input[name=style][value=${s}]`).checked=true;
-  document.querySelector(`input[name=galaxy][value=${g}]`).checked=true;
-  if(front.getAttribute("src")===src) return;
-  const alt=`${ga.name} as ${st.name.toLowerCase()}`;
-  back.onload=()=>{back.classList.remove("out");front.classList.add("out");back.alt=alt;front.alt="";[front,back]=[back,front];};
-  back.src=src;
-}
-document.querySelectorAll("input[name=style]").forEach(r=>r.addEventListener("change",()=>show(r.value,cur.g)));
-document.querySelectorAll("input[name=galaxy]").forEach(r=>r.addEventListener("change",()=>show(cur.s,r.value)));
-document.querySelectorAll(".matrix button").forEach(b=>b.addEventListener("click",()=>{
-  show(b.dataset.s,b.dataset.g);$("#viewer").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});}));
-document.querySelectorAll(".command").forEach(b=>b.addEventListener("click",async()=>{
-  const h=b.querySelector(".hint");
-  try{await navigator.clipboard.writeText(b.dataset.cmd);h.textContent="copied";}catch{h.textContent="select it";}
-  setTimeout(()=>h.textContent="copy",1600);}));
-show("contour","m82");
+(() => {
+  const $ = (id) => document.getElementById(id)
+  const N = G.length, NS = S.length
+  const src = (g, s) => `img/${S[s].key}/${G[g].key}.jpg`
+  const no = (g, s) => String(g * NS + s + 1).padStart(2, '0')
+  const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+  let g = 0, s = 0
+
+  // The shelf holds three copies of the titles so it never runs out at either end.
+  $('track').innerHTML = [0, 1, 2].map((c) => G.map((x, i) => `<button type="button" data-g="${i}"${c === 1 ? '' : ' tabindex="-1" aria-hidden="true"'}>${esc(x.name)}<sup class="note">(${x.dist})</sup></button>`).join('')).join('')
+  $('strip').innerHTML = S.map((x, i) => `<button type="button" data-s="${i}"><span class="tile"><img alt="" width="1280" height="720"><span class="n"></span></span><span class="cap">${x.name.toLowerCase()}</span></button>`).join('')
+
+  const track = $('track')
+  let at = N, back
+  const place = (i) => {
+    const el = track.children[i], w = track.parentElement.clientWidth
+    track.style.transform = `translateX(${Math.round(w / 2 - el.offsetLeft - el.offsetWidth / 2)}px)`
+  }
+  const jump = (i) => { track.style.transition = 'none'; place(i); track.offsetWidth; track.style.transition = '' }
+  const centre = (slide) => {
+    clearTimeout(back)
+    if (slide !== true) return jump(at = N + g)
+    const from = at % N, d = ((g - from + N + 3) % N) - 3
+    at = N + from; jump(at); at += d; place(at)
+    back = setTimeout(() => jump(at = N + g), 520)
+  }
+
+  const show = (first) => {
+    const x = G[g], y = S[s], u = src(g, s), hero = $('hero')
+    if (!first) { $('under').src = hero.currentSrc || u; hero.style.animation = 'none'; hero.onload = () => { hero.offsetWidth; hero.style.animation = '' } }
+    hero.src = u; hero.alt = `${x.name} drawn as a ${y.name.toLowerCase()}`
+    $('open').href = u
+    $('num').textContent = `${no(g, s)} of ${N * NS}`
+    $('title').textContent = y.name.toLowerCase()
+    $('desc').textContent = y.desc.charAt(0).toUpperCase() + y.desc.slice(1) + '.'
+    const facts = [['galaxy', x.name], ['catalogue', x.cat], ['distance', x.dist], ['constellation', x.con], ['right ascension', x.ra], ['declination', x.dec], ['instrument', x.inst]].filter((f) => f[1])
+    $('facts').innerHTML = facts.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')
+    document.querySelectorAll('#strip button').forEach((b, i) => {
+      b.setAttribute('aria-pressed', i === s); b.setAttribute('aria-label', `${x.name}, ${S[i].name.toLowerCase()}`)
+      const im = b.querySelector('img'); im.src = src(g, i); b.querySelector('.n').textContent = no(g, i)
+    })
+    document.querySelectorAll('#track [data-g]').forEach((b) => b.setAttribute('aria-current', +b.dataset.g === g))
+    document.querySelectorAll('.pick').forEach((b) => b.classList.toggle('on', +b.dataset.g === g && +b.dataset.s === s))
+    document.querySelectorAll('.row').forEach((r) => r.classList.toggle('on', +r.dataset.row === g))
+    centre(!first)
+    if (!first) history.replaceState(null, '', `#${x.key}/${y.key}`)
+  }
+
+  document.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button'); if (!b) return
+    if (b.dataset.cmd) {
+      const done = (t) => { b.textContent = t; setTimeout(() => (b.textContent = 'copy [+]'), 1400) }
+      return navigator.clipboard ? navigator.clipboard.writeText(b.dataset.cmd).then(() => done('copied'), () => done('select it')) : done('select it')
+    }
+    if (b.dataset.g == null && b.dataset.s == null) return
+    if (b.dataset.g != null) g = +b.dataset.g
+    if (b.dataset.s != null) s = +b.dataset.s
+    show()
+    if (b.classList.contains('pick')) $('top').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' })
+  })
+  // Left and right walk the galaxies. Up and down turn the styles while the shelf or strip has focus.
+  document.addEventListener('keydown', (ev) => {
+    if (ev.metaKey || ev.ctrlKey || ev.altKey || ev.target.closest('input, textarea, .grid, .steps')) return
+    const k = ev.key, inGroup = ev.target.closest('#track, #strip')
+    if (k === 'ArrowRight' || k === 'ArrowLeft') g = (g + (k === 'ArrowRight' ? 1 : N - 1)) % N
+    else if (inGroup && (k === 'ArrowDown' || k === 'ArrowUp')) s = (s + (k === 'ArrowDown' ? 1 : NS - 1)) % NS
+    else return
+    ev.preventDefault(); show()
+    if (ev.target.closest('#track')) track.children[N + g].focus({ preventScroll: true })
+    if (ev.target.closest('#strip')) $('strip').children[s].focus({ preventScroll: true })
+  })
+
+  const m = location.hash.slice(1).split('/'), g0 = G.findIndex((x) => x.key === m[0]), s0 = S.findIndex((x) => x.key === m[1])
+  if (g0 >= 0) g = g0
+  if (s0 >= 0) s = s0
+  show(true)
+  addEventListener('resize', () => centre())
+  if (document.fonts) document.fonts.ready.then(() => centre())
+})()
 """
 
+first = subs[0]
 PAGE = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -189,71 +273,72 @@ PAGE = f"""<!doctype html>
 <meta property="og:image" content="https://webb.deeptanshu.dev/img/banner.jpg">
 <meta property="og:url" content="https://webb.deeptanshu.dev/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#09090a">
+<meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@100;300;400&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet">
 <style>{CSS}</style>
 </head>
 <body>
-<header class="col bar">
-  <a class="brand" href="./">Webb Reforged</a>
-  <nav class="nav"><a href="#all">All 42</a><a href="#make">Make your own</a><a href="https://github.com/Deeptanshuu/webb-reforged">GitHub</a><a href="https://deeptanshu.tech">deeptanshu.tech</a></nav>
-</header>
-<main>
-  <div class="col">
-    <h1>Seven Webb galaxies, six ways to draw them.</h1>
-    <p class="intro">Desktop wallpapers made from real James Webb Space Telescope images. Every line, dot and stroke follows the galaxy&rsquo;s own light. Pick a galaxy, then switch styles.</p>
-  </div>
+<div class="page" id="top">
+  <header class="bar">
+    <a class="mark" href="./">webb reforged</a>
+    <nav class="lab" aria-label="Page">
+      <a href="#catalogue">[ all {len(subs) * NS} ]</a>
+      <a href="#render">render [+]</a>
+      <a href="{REPO}">github [+]</a>
+    </nav>
+  </header>
 
-  <div class="wide" id="viewer">
-    <div class="stage">
-      <div class="view" aria-live="polite"><img id="a" src="img/contour/m82.jpg" alt="Cigar Galaxy as contour map" width="1280" height="720"><img id="b" class="out" alt=""></div>
-      <aside class="side">
-        <h2 id="g-name">Cigar Galaxy</h2>
-        <p class="sdesc" id="s-desc"></p>
-        <dl class="facts" id="facts"></dl>
-        <p class="open"><a class="inline" id="open" href="img/contour/m82.jpg">Open this image</a>, 1280 px preview</p>
-      </aside>
-    </div>
+  <main>
+    <div class="shelf"><div class="track" id="track" role="group" aria-label="Galaxy"></div></div>
 
-    <fieldset class="styles"><legend class="label">Style</legend><div class="tabs">
-{style_tabs}
-    </div></fieldset>
+    <section class="sheet" aria-label="Selected wallpaper">
+      <figure class="tile art" style="margin:0">
+        <img id="under" alt="" aria-hidden="true">
+        <img id="hero" src="img/{styles[0]["key"]}/{first["key"]}.jpg" alt="" width="1280" height="720">
+      </figure>
+      <div class="tile pale spec" aria-live="polite">
+        <span class="n" id="num">01 of {len(subs) * NS}</span>
+        <h2 id="title">{e(styles[0]["name"].lower())}</h2>
+        <p class="desc" id="desc"></p>
+        <div class="cols"><dl id="facts"></dl></div>
+        <div class="go"><a id="open" href="img/{styles[0]["key"]}/{first["key"]}.jpg">open image</a><span>&larr; &rarr; galaxy</span></div>
+      </div>
+    </section>
+    <div class="strip" id="strip" role="group" aria-label="The same galaxy in each style"></div>
 
-    <fieldset class="galaxies"><legend class="label">Galaxy</legend><div class="picks">
-{galaxy_picks}
-    </div></fieldset>
-  </div>
+    <section class="sect" id="catalogue">
+      <div class="lab">[ {len(subs)} galaxies &times; {NS} styles ]</div>
+      <h2>Catalogue</h2>
+      <p>Seven galaxies imaged by the James Webb Space Telescope, each redrawn six ways as a desktop wallpaper. Every line, dot and stroke follows the galaxy&rsquo;s own light. Choose any tile to put it at the top.</p>
+{rows}
+    </section>
 
-  <section class="wide" id="all">
-    <h2>All 42</h2>
-    <p class="lead">One row per style, one column per galaxy. Choose any image to load it above.</p>
-    <div class="matrix"><table>
-<thead>{matrix_head}</thead>
-<tbody>
-{matrix_rows}
-</tbody></table></div>
-  </section>
+    <section class="sect" id="render">
+      <div class="lab">[ render them yourself ]</div>
+      <h2>Render</h2>
+      <p>The previews here are 1280 px wide. The command-line tool fetches the Webb images and draws the full set at 4K, or any 16:9 size, in about 80 seconds on an M-series Mac. Each style keeps a tuning table per galaxy in <code class="lab">webb/styles/</code>.</p>
+      <div class="steps">
+{steps}
+      </div>
+    </section>
 
-  <section class="col" id="make">
-    <h2>Make your own</h2>
-    <p class="lead">These previews are 1280 px wide. The command-line tool renders the full set at 4K, or any 16:9 size, in about 80 seconds on an M-series Mac.</p>
-    <ul class="commands">
-{commands}
-    </ul>
-    <p class="note">Each style keeps a tuning table per galaxy at the top of its file in <code>webb/styles/</code>: framing, palette or inks, and how the image is split into layers.</p>
-  </section>
+    <section class="sect" id="credits">
+      <div class="lab">[ credits ]</div>
+      <h2>Credits</h2>
+      <p>Source images from the NASA, ESA and CSA James Webb Space Telescope, via ESA/Webb under CC BY 4.0. Names, distances and coordinates come from each image&rsquo;s ESA/Webb page. The wallpapers are artistic redrawings, not scientific images.</p>
+      <div class="crows">
+{credits}
+      </div>
+    </section>
+  </main>
 
-  <section class="col" id="credits">
-    <h2>Credits</h2>
-    <p class="lead">Source images from the NASA, ESA and CSA James Webb Space Telescope, via ESA/Webb under CC BY 4.0. Names, distances and coordinates come from each image&rsquo;s ESA/Webb page. The wallpapers are artistic reinterpretations, not scientific images.</p>
-    <div class="crows">
-{credit_rows}
-    </div>
-  </section>
-</main>
-<footer class="col">Code under the MIT licence. Wallpapers under CC BY 4.0: keep the credit line when you share them. Made by <a class="inline" href="https://deeptanshu.tech">Deeptanshu</a>.</footer>
+  <footer class="foot">
+    <p>Code under the MIT licence. Wallpapers under CC BY 4.0: keep the credit line when you share them. Made by <a href="https://deeptanshu.tech">Deeptanshu</a>.</p>
+    <div class="lab">webb reforged<br><a href="{REPO}">github.com/Deeptanshuu/webb-reforged</a></div>
+  </footer>
+</div>
 <script>
 const S={json.dumps(styles)};
 const G={json.dumps(subs, ensure_ascii=False)};
