@@ -3,8 +3,8 @@
     uv run python scripts/build_site.py
 
 The look mixes two tastes kept in taste/: press (black page, bone ink, a sliding shelf of
-condensed serif titles, typed lowercase mono labels, dotted rules) and teenage (pale spec
-tile beside the art, 2px black seams, thin Inter, numbered tabs, one small green tag).
+condensed serif titles, typed lowercase mono labels, dotted rules) and teenage (2px black
+seams, thin Inter, numbered tabs, pale tiles for the commands, one small green tag).
 Colour lives only in the art and that one tag.
 """
 from __future__ import annotations
@@ -19,6 +19,7 @@ from webb.subjects import SUBJECTS
 ROOT = Path(__file__).resolve().parents[1]
 e = html.escape
 REPO = "https://github.com/Deeptanshuu/webb-reforged"
+REL = REPO + "/releases/download/v2.0"   # 4K files: webb-<galaxy>-<style>-4k.jpg
 
 styles = [{"key": k, "name": n, "desc": d} for k, (_, n, d) in STYLES.items()]
 subs = [{"key": s.key, "name": s.name, "cat": s.catalogue, "dist": s.distance, "con": s.constellation,
@@ -92,25 +93,40 @@ a.lab:hover,button.lab:hover{opacity:.6}
 .track button:focus-visible{outline-offset:-1px}
 sup.note{font:400 12px/1 var(--mono);letter-spacing:-.01em;color:var(--ink-soft);vertical-align:30px;margin-left:8px}
 
-/* sheet: the wallpaper as a tile, a pale spec tile beside it */
+/* sheet: the wallpaper as a tile, its facts typed beside it on the black page */
 .tile{position:relative;border-radius:var(--radius);overflow:hidden;background:#0a0a0a}
 .pale{background:linear-gradient(135deg,#dedee1 0%,var(--tile) 55%,#cfd0d3 100%);color:var(--ink-tile)}
 .n{position:absolute;top:0;right:18px;padding:12px 6px 4px;border-radius:0 0 3px 3px;background:var(--ground);color:var(--ink);font:100 19px/22px var(--sans);font-variant-numeric:tabular-nums}
-.sheet{display:grid;grid-template-columns:73fr 27fr;gap:var(--seam)}
+.sheet{display:grid;grid-template-columns:73fr 27fr;gap:24px}
 .art{aspect-ratio:16/9}
 .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#hero{animation:fade 1.6s ease}
+#hero{animation:fade 1.6s ease;cursor:zoom-in}
 @keyframes fade{from{opacity:0}to{opacity:1}}
-.spec{display:flex;flex-direction:column;min-width:0;padding:20px 22px 20px;background-color:var(--tile)}
-.spec .n{background:var(--mark);color:#fff;font-size:15px;line-height:18px;padding:10px 7px 4px}
-.spec h2{margin:0 92px 10px 0;font:100 27px/31px var(--sans)}
-.spec .desc{margin:0 0 16px;font:300 13px/18px var(--sans);max-width:34ch}
-dl{margin:0;display:grid;grid-template-columns:auto 1fr;font:100 13px/15px var(--sans)}
-dt,dd{margin:0;padding:7px 0;border-top:1px solid rgb(39 39 39/.3)}
-dd{text-align:right;font-weight:300}
-.go{margin-top:auto;padding-top:16px;display:flex;justify-content:space-between;gap:12px;font:300 14px/20px var(--sans)}
-.go a{border-bottom:1px solid currentColor}
-.go span{opacity:.7}
+.zoom{z-index:1;position:absolute;right:0;bottom:0;padding:6px 10px 6px 12px;border-radius:3px 0 0 0;background:var(--ground);color:var(--ink)}
+.spec{display:flex;flex-direction:column;min-width:0}
+.spec .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:8px;border-bottom:1px solid var(--ink)}
+.tag{padding:3px 7px 2px;border-radius:3px;background:var(--mark);color:#fff;font:100 15px/18px var(--sans);font-variant-numeric:tabular-nums}
+.spec h2{margin:16px 0 0 -2px;font:400 52.6px/1 var(--display);letter-spacing:-.03em}
+.spec .desc{margin:10px 0 0;max-width:32ch;font:300 15px/1.45 var(--sans);color:var(--ink-soft)}
+dl{margin:20px 0 0;display:grid;grid-template-columns:auto 1fr;font:400 12px/1.3 var(--mono);letter-spacing:-.01em;border-bottom:1px dotted var(--line)}
+dt,dd{margin:0;padding:8px 0 7px;border-top:1px dotted var(--line)}
+dt{color:var(--ink-dim)}
+dd{padding-left:16px;text-align:right}
+.acts{margin-top:auto;padding-top:22px}
+.acts>*{display:flex;width:100%;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0 8px;border-top:1px dotted var(--line);font:300 17px/1.3 var(--sans);transition:opacity .14s ease}
+.acts>:first-child{border-top:1px solid var(--ink)}
+.acts>*:hover{opacity:.6}
+.acts i{font:400 12px/1 var(--mono);font-style:normal;color:var(--ink-dim)}
+.acts+.lab{margin-top:10px}
+
+/* full screen: the wallpaper alone on black, the 4K file swapped in once it arrives */
+#lb{margin:0;padding:0;border:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--ground);color:var(--ink)}
+#lb::backdrop{background:var(--ground)}
+#lb:focus{outline:none}
+#lb[open]{display:flex;flex-direction:column}
+.lbbar{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 16px 10px;color:var(--ink-soft)}
+.lbbar span{display:flex;gap:20px}
+#lbimg{flex:1;min-height:0;width:100%;padding:0 16px 16px;object-fit:contain;cursor:zoom-out}
 
 /* strip: the same galaxy in all six styles, numbered */
 .strip{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--seam);margin-top:var(--seam)}
@@ -160,14 +176,13 @@ dd{text-align:right;font-weight:300}
 .foot .lab{text-align:right}
 
 @media (max-width:1100px){
-.sheet{grid-template-columns:1fr}.spec h2{margin-right:110px}
-.spec .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.sheet{grid-template-columns:1fr}.spec{padding-bottom:22px}
 .strip,.grid{grid-template-columns:repeat(3,1fr)}.strip{row-gap:10px}
 .steps{grid-template-columns:repeat(2,1fr)}.sect{margin-top:100px}}
 @media (max-width:640px){
 .bar nav a:first-child{display:none}
 .track{font-size:40px;gap:36px}sup.note{vertical-align:22px}
-.spec .cols{grid-template-columns:1fr}
+.spec h2{font-size:44px}.zoom{display:none}
 .strip,.grid{grid-template-columns:repeat(2,1fr)}
 .row header{flex-direction:column;gap:4px}.row h3{font-size:36px}
 .steps{grid-template-columns:1fr}.step{min-height:170px}
@@ -184,6 +199,8 @@ JS = """
   const src = (g, s) => `img/${S[s].key}/${G[g].key}.jpg`
   const no = (g, s) => String(g * NS + s + 1).padStart(2, '0')
   const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+  const dl = (g, s) => `${REL}/webb-${G[g].key}-${S[s].key}-4k.jpg`
+  const lb = $('lb'), lbimg = $('lbimg')
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
   let g = 0, s = 0
 
@@ -211,7 +228,9 @@ JS = """
     if (!first) { $('under').src = hero.currentSrc || u; hero.style.animation = 'none'; hero.onload = () => { hero.offsetWidth; hero.style.animation = '' } }
     hero.src = u; hero.alt = `${x.name} drawn as a ${y.name.toLowerCase()}`
     $('open').href = u
+    $('dl').href = dl(g, s); $('lbdl').href = dl(g, s)
     $('num').textContent = `${no(g, s)} of ${N * NS}`
+    if (lb.open) fill()
     $('title').textContent = y.name.toLowerCase()
     $('desc').textContent = y.desc.charAt(0).toUpperCase() + y.desc.slice(1) + '.'
     const facts = [['galaxy', x.name], ['catalogue', x.cat], ['distance', x.dist], ['constellation', x.con], ['right ascension', x.ra], ['declination', x.dec], ['instrument', x.inst]].filter((f) => f[1])
@@ -227,8 +246,21 @@ JS = """
     if (!first) history.replaceState(null, '', `#${x.key}/${y.key}`)
   }
 
+  // Show the 1280 preview at once, then swap in the 4K file from the release when it has loaded.
+  const fill = () => {
+    const want = dl(g, s)
+    $('lbname').textContent = `${no(g, s)}  ${G[g].name}, ${S[s].name.toLowerCase()}`
+    lbimg.alt = $('hero').alt; lbimg.src = src(g, s); lbimg.dataset.want = want
+    const im = new Image(); im.onload = () => { if (lbimg.dataset.want === want) lbimg.src = want }; im.src = want
+  }
+  const full = () => { fill(); lb.showModal(); lb.focus() }
+  $('hero').addEventListener('click', full)
+  lbimg.addEventListener('click', () => lb.close())
+
   document.addEventListener('click', (ev) => {
     const b = ev.target.closest('button'); if (!b) return
+    if (b.id === 'zoom' || b.id === 'full') return full()
+    if (b.id === 'lbclose') return lb.close()
     if (b.dataset.cmd) {
       const done = (t) => { b.textContent = t; setTimeout(() => (b.textContent = 'copy [+]'), 1400) }
       return navigator.clipboard ? navigator.clipboard.writeText(b.dataset.cmd).then(() => done('copied'), () => done('select it')) : done('select it')
@@ -243,6 +275,7 @@ JS = """
   document.addEventListener('keydown', (ev) => {
     if (ev.metaKey || ev.ctrlKey || ev.altKey || ev.target.closest('input, textarea, .grid, .steps')) return
     const k = ev.key, inGroup = ev.target.closest('#track, #strip')
+    if ((k === 'f' || k === 'F') && !lb.open) return full()
     if (k === 'ArrowRight' || k === 'ArrowLeft') g = (g + (k === 'ArrowRight' ? 1 : N - 1)) % N
     else if (inGroup && (k === 'ArrowDown' || k === 'ArrowUp')) s = (s + (k === 'ArrowDown' ? 1 : NS - 1)) % NS
     else return
@@ -299,14 +332,20 @@ PAGE = f"""<!doctype html>
     <section class="sheet" aria-label="Selected wallpaper">
       <figure class="tile art" style="margin:0">
         <img id="under" alt="" aria-hidden="true">
+        <button class="zoom lab" type="button" id="zoom">full screen [+]</button>
         <img id="hero" src="img/{styles[0]["key"]}/{first["key"]}.jpg" alt="" width="1280" height="720">
       </figure>
-      <div class="tile pale spec" aria-live="polite">
-        <span class="n" id="num">01 of {len(subs) * NS}</span>
+      <div class="spec" aria-live="polite">
+        <div class="top"><span class="lab">[ wallpaper ]</span><span class="tag" id="num">01 of {len(subs) * NS}</span></div>
         <h2 id="title">{e(styles[0]["name"].lower())}</h2>
         <p class="desc" id="desc"></p>
-        <div class="cols"><dl id="facts"></dl></div>
-        <div class="go"><a id="open" href="img/{styles[0]["key"]}/{first["key"]}.jpg">open image</a><span>&larr; &rarr; galaxy</span></div>
+        <dl id="facts"></dl>
+        <div class="acts">
+          <a id="dl" href="{REL}/webb-{first["key"]}-{styles[0]["key"]}-4k.jpg">download 4k <i>3840 &times; 2160 jpg [+]</i></a>
+          <button type="button" id="full">full screen <i>[f]</i></button>
+          <a id="open" href="img/{styles[0]["key"]}/{first["key"]}.jpg">open preview <i>1280 px [+]</i></a>
+        </div>
+        <div class="lab">&larr; &rarr; galaxy</div>
       </div>
     </section>
     <div class="strip" id="strip" role="group" aria-label="The same galaxy in each style"></div>
@@ -342,7 +381,12 @@ PAGE = f"""<!doctype html>
     <div class="lab">webb reforged<br><a href="{REPO}">github.com/Deeptanshuu/webb-reforged</a></div>
   </footer>
 </div>
+<dialog id="lb" tabindex="-1" aria-label="Wallpaper in full screen">
+  <div class="lbbar lab"><span id="lbname"></span><span><a id="lbdl" href="#">download 4k [+]</a><button type="button" id="lbclose">close [esc]</button></span></div>
+  <img id="lbimg" alt="">
+</dialog>
 <script>
+const REL={json.dumps(REL)};
 const S={json.dumps(styles)};
 const G={json.dumps(subs, ensure_ascii=False)};
 {JS}</script>
