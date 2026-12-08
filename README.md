@@ -161,6 +161,7 @@ webb/
     ├── halftone.py    Swiss halftone poster
     ├── field.py       colour field
     └── particles.py   particle field (reuses field.py colour ramps)
+scripts/build_site.py  builds docs/index.html, the site at webb.deeptanshu.dev
 ```
 
 ## Credits
