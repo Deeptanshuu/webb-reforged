@@ -70,6 +70,15 @@ Run `webb render` with no flags for all 42 at 3840 × 2160. If a render fails, t
 - The posters use Futura, Helvetica and Courier New on macOS. [Canvas](webb/canvas.py) falls back to Pillow's default font when they’re missing.
 - In a checkout, run `uv run webb` in place of `webb` to use your edits. [The site builder](scripts/build_site.py) reads the same galaxy and style lists. Run `uv run python scripts/build_site.py` to rebuild `docs/index.html`.
 
+For a live gallery preview, install [Bun](https://bun.sh/) alongside uv. From the repository root, run
+
+```sh
+bun install
+bun run dev
+```
+
+Open the local URL Vite prints. Edit `docs/gallery.css` to see changes in place. Saving `docs/gallery.js` reloads the page. Changes to `scripts/build_site.py` or the Python files in `webb/` regenerate the HTML first. GitHub Pages serves `docs/` directly.
+
 </details>
 
 ## How it works

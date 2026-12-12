@@ -17,328 +17,206 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@100;300;400&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet">
-<style>
-:root{--ground:#000;--ink:#f7f7ef;--ink-soft:rgb(247 247 239/.78);--ink-dim:rgb(247 247 239/.6);
---line:rgb(247 247 239/.52);--line-soft:rgb(247 247 239/.35);
---tile:#d3d4d7;--ink-tile:#272727;--mark:#006837;--seam:2px;--radius:8px;
---display:"Instrument Serif","Times New Roman",serif;--sans:"Inter","Helvetica Neue",Arial,sans-serif;
---mono:"Roboto Mono",ui-monospace,monospace;--ease:ease-in-out;--pad:16px}
-*{box-sizing:border-box}
-html{background:var(--ground);scroll-behavior:smooth}
-body{margin:0;background:var(--ground);color:var(--ink);font:300 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a,button{color:inherit;font:inherit;letter-spacing:inherit}
-a{text-decoration:none}
-button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
-img{display:block}
-:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
-.pale :focus-visible{outline-color:var(--ink-tile)}
-.page{padding:0 var(--pad)}
-.lab{font:400 12px/1.3 var(--mono);letter-spacing:-.01em;color:var(--ink-dim)}
-a.lab,button.lab{transition:opacity .14s ease}
-a.lab:hover,button.lab:hover{opacity:.6}
-
-/* bar: typed wordmark over one solid rule */
-.bar{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0 9px;border-bottom:1px solid var(--ink)}
-.mark{font:400 17px/1 var(--mono);letter-spacing:.02em}
-.bar nav{display:flex;gap:20px}
-.bar nav a{color:var(--ink-soft)}
-
-/* shelf: galaxies as titles, the chosen one roman, the rest italic */
-.shelf{margin:14px calc(-1*var(--pad)) 12px;overflow:hidden}
-.track{display:flex;gap:54px;width:max-content;white-space:nowrap;font:400 52.6px/1.12 var(--display);letter-spacing:-.03em;transition:transform .5s var(--ease);will-change:transform}
-.track button{font-style:italic;color:var(--ink-dim);transition:color .5s var(--ease)}
-.track button[aria-current="true"]{font-style:normal;color:var(--ink)}
-.track button:hover{color:var(--ink)}
-.track button:focus-visible{outline-offset:-1px}
-sup.note{font:400 12px/1 var(--mono);letter-spacing:-.01em;color:var(--ink-soft);vertical-align:30px;margin-left:8px}
-
-/* sheet: the wallpaper as a tile, its facts typed beside it on the black page */
-.tile{position:relative;border-radius:var(--radius);overflow:hidden;background:#0a0a0a}
-.pale{background:linear-gradient(135deg,#dedee1 0%,var(--tile) 55%,#cfd0d3 100%);color:var(--ink-tile)}
-.n{position:absolute;top:0;right:18px;padding:12px 6px 4px;border-radius:0 0 3px 3px;background:var(--ground);color:var(--ink);font:100 19px/22px var(--sans);font-variant-numeric:tabular-nums}
-.sheet{display:grid;grid-template-columns:73fr 27fr;gap:24px}
-.art{aspect-ratio:16/9}
-.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#hero{animation:fade 1.6s ease;cursor:zoom-in}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-.zoom{z-index:1;position:absolute;right:0;bottom:0;padding:6px 10px 6px 12px;border-radius:3px 0 0 0;background:var(--ground);color:var(--ink)}
-.spec{display:flex;flex-direction:column;min-width:0}
-.spec .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:8px;border-bottom:1px solid var(--ink)}
-.tag{padding:3px 7px 2px;border-radius:3px;background:var(--mark);color:#fff;font:100 15px/18px var(--sans);font-variant-numeric:tabular-nums}
-.spec h2{margin:16px 0 0 -2px;font:400 52.6px/1 var(--display);letter-spacing:-.03em}
-.spec .desc{margin:10px 0 0;max-width:32ch;font:300 15px/1.45 var(--sans);color:var(--ink-soft)}
-dl{margin:20px 0 0;display:grid;grid-template-columns:auto 1fr;font:400 12px/1.3 var(--mono);letter-spacing:-.01em;border-bottom:1px dotted var(--line)}
-dt,dd{margin:0;padding:8px 0 7px;border-top:1px dotted var(--line)}
-dt{color:var(--ink-dim)}
-dd{padding-left:16px;text-align:right}
-.acts{margin-top:auto;padding-top:22px}
-.acts>*{display:flex;width:100%;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0 8px;border-top:1px dotted var(--line);font:300 17px/1.3 var(--sans);transition:opacity .14s ease}
-.acts>:first-child{border-top:1px solid var(--ink)}
-.acts>*:hover{opacity:.6}
-.acts i{font:400 12px/1 var(--mono);font-style:normal;color:var(--ink-dim)}
-.acts+.lab{margin-top:10px}
-
-/* full screen: the wallpaper alone on black, the 4K file swapped in once it arrives */
-#lb{margin:0;padding:0;border:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--ground);color:var(--ink)}
-#lb::backdrop{background:var(--ground)}
-#lb:focus{outline:none}
-#lb[open]{display:flex;flex-direction:column}
-.lbbar{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 16px 10px;color:var(--ink-soft)}
-.lbbar span{display:flex;gap:20px}
-#lbimg{flex:1;min-height:0;width:100%;padding:0 16px 16px;object-fit:contain;cursor:zoom-out}
-
-/* strip: the same galaxy in all six styles, numbered */
-.strip{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--seam);margin-top:var(--seam)}
-.strip button{display:block;min-width:0}
-.strip .tile{display:block;aspect-ratio:16/9}
-.strip img,.pick img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .14s ease}
-.strip .n,.pick .n{right:10px;padding:7px 5px 3px;font-size:13px;line-height:16px}
-.strip .cap{display:block;padding:7px 0 0 2px;font:100 13px/15px var(--sans);color:var(--ink-soft)}
-.strip button[aria-pressed="true"] .cap{font-weight:300;color:var(--ink)}
-.strip button:not([aria-pressed="true"]) img{opacity:.72}
-.strip button:hover img{opacity:1}
-
-/* sections: rule, typed label, one large serif word, a short paragraph */
-.sect{margin-top:140px;padding-top:9px;border-top:1px solid var(--line-soft);scroll-margin-top:12px}
-.sect h2{margin:22px 0 0 -4px;font:400 clamp(72px,10vw,144px)/1 var(--display);letter-spacing:-.03em}
-.sect>p{margin:20px 0 0;max-width:520px;color:var(--ink-soft)}
-
-/* catalogue: per galaxy a serif title, then six numbered tiles */
-.row{margin-top:44px;padding-top:12px;border-top:1px dotted var(--line)}
-.row header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:12px}
-.row h3{margin:0;font:italic 400 44px/1.1 var(--display);letter-spacing:-.03em;color:var(--ink-dim);transition:color .5s var(--ease)}
-.row.on h3{font-style:normal;color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--seam)}
-.pick{display:block;aspect-ratio:16/9;transition:transform .2s ease-in}
-.pick:active{transform:scale(.985)}
-.pick:hover img{opacity:.85}
-.pick .s{position:absolute;left:0;bottom:0;padding:4px 8px 5px 10px;border-radius:0 3px 0 0;background:var(--ground);font:100 13px/15px var(--sans)}
-.pick.on .n{background:var(--mark);color:#fff}
-
-/* render: four pale numbered tiles */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--seam);margin-top:44px}
-.step{min-height:220px;padding:20px 22px;display:flex;flex-direction:column}
-.step .n{background:none;color:var(--ink-tile);padding:18px 0 0;right:22px}
-.step h3{margin:0 40px 0 0;font:100 27px/31px var(--sans)}
-.step code{display:block;margin-top:auto;font:400 13px/1.5 var(--mono);letter-spacing:-.03em;overflow-wrap:anywhere}
-.step .copy{margin-top:12px;align-self:flex-start;color:var(--ink-tile)}
-
-/* credits: typed rows between dotted rules */
-.crows{margin-top:44px;max-width:900px;border-top:1px dotted var(--line)}
-.crow{display:grid;grid-template-columns:240px 1fr;gap:16px;padding:10px 4px;border-bottom:1px dotted var(--line);font-size:14px;line-height:1.45}
-.cname{font:400 22px/1.1 var(--display);letter-spacing:-.01em}
-.cbody{color:var(--ink-soft)}
-
-.foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:140px;padding:20px 0 24px;border-top:1px dotted var(--line)}
-.foot p{margin:0;font-size:14px;line-height:1.45;max-width:480px;color:var(--ink-soft)}
-.foot p a{text-decoration:underline;text-underline-offset:2px}
-.foot .lab{text-align:right}
-
-@media (max-width:1100px){
-.sheet{grid-template-columns:1fr}.spec{padding-bottom:22px}
-.strip,.grid{grid-template-columns:repeat(3,1fr)}.strip{row-gap:10px}
-.steps{grid-template-columns:repeat(2,1fr)}.sect{margin-top:100px}}
-@media (max-width:640px){
-.bar nav a:first-child{display:none}
-.track{font-size:40px;gap:36px}sup.note{vertical-align:22px}
-.spec h2{font-size:44px}.zoom{display:none}
-.strip,.grid{grid-template-columns:repeat(2,1fr)}
-.row header{flex-direction:column;gap:4px}.row h3{font-size:36px}
-.steps{grid-template-columns:1fr}.step{min-height:170px}
-.crow{grid-template-columns:1fr;gap:4px}
-.foot{flex-direction:column;align-items:flex-start}.foot .lab{text-align:left}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}
-*,*::before,*::after{transition:none!important;animation:none!important}}
-</style>
+<link rel="stylesheet" href="gallery.css">
 </head>
 <body>
 <div class="page" id="top">
   <header class="bar">
-    <a class="mark" href="./">webb reforged</a>
-    <nav class="lab" aria-label="Page">
-      <a href="#catalogue">[ all 42 ]</a>
-      <a href="#render">render [+]</a>
-      <a href="https://github.com/Deeptanshuu/webb-reforged">github [+]</a>
+    <a class="mark" href="#top"><img src="favicon.svg" alt=""><span>Webb <em>Reforged</em></span></a>
+    <nav aria-label="Page">
+      <a href="#catalogue">Catalogue <sup>42</sup></a>
+      <a href="#render">Render</a>
+      <a class="repo" href="https://github.com/Deeptanshuu/webb-reforged">GitHub &#8599;</a>
     </nav>
   </header>
 
   <main>
-    <div class="shelf"><div class="track" id="track" role="group" aria-label="Galaxy"></div></div>
+    <div class="shelf" role="group" aria-label="Choose a galaxy">
+      <button id="prev"><svg aria-hidden="true" class="arrow" viewBox="0 0 32 20"><path d="M1 10H30M21 1L30 10L21 19"/></svg><span class="neighbor"></span></button>
+      <h1 id="galaxy" aria-live="polite" tabindex="-1">Cigar Galaxy</h1>
+      <button id="next"><span class="neighbor"></span><svg aria-hidden="true" class="arrow" viewBox="0 0 32 20"><path d="M1 10H30M21 1L30 10L21 19"/></svg></button>
+    </div>
 
     <section class="sheet" aria-label="Selected wallpaper">
-      <figure class="tile art" style="margin:0">
+      <div class="tile art" id="art">
         <img id="under" alt="" aria-hidden="true">
-        <button class="zoom lab" type="button" id="zoom">full screen [+]</button>
         <img id="hero" src="img/contour/m82.jpg" alt="" width="1280" height="720">
-      </figure>
-      <div class="spec" aria-live="polite">
-        <div class="top"><span class="lab">[ wallpaper ]</span><span class="tag" id="num">01 of 42</span></div>
-        <h2 id="title">contour map</h2>
+        <button id="zoom" aria-label="View wallpaper full screen"></button>
+        <div id="comparison" hidden>
+          <img id="pinned" alt="">
+          <input id="split" type="range" min="0" max="100" value="50" aria-label="Compare styles">
+          <div class="divider"></div>
+          <select id="leftName" aria-label="Style on the left"></select>
+          <span id="rightName"></span>
+        </div>
+      </div>
+      <div class="spec">
+        <div class="top"><span class="tag" id="num" aria-live="polite"></span><button id="share" class="lab">Copy link</button></div>
+        <h2 id="title" aria-live="polite">Contour map</h2>
         <p class="desc" id="desc"></p>
         <dl id="facts"></dl>
         <div class="acts">
-          <a id="dl" href="https://github.com/Deeptanshuu/webb-reforged/releases/download/v2.0/webb-m82-contour-4k.jpg">download 4k <i>3840 &times; 2160 jpg [+]</i></a>
-          <button type="button" id="full">full screen <i>[f]</i></button>
-          <a id="open" href="img/contour/m82.jpg">open preview <i>1280 px [+]</i></a>
+          <a class="download" id="dl" href="https://github.com/Deeptanshuu/webb-reforged/releases/download/v2.0/webb-m82-contour-4k.jpg">
+            Download 4K <small>3840 × 2160 JPG ↓</small>
+          </a>
+          <div class="actions">
+            <button id="compare" aria-pressed="false">Compare</button>
+            <button id="full">Full screen</button>
+            <a id="open" href="img/contour/m82.jpg">Preview ↗</a>
+          </div>
         </div>
-        <div class="lab">&larr; &rarr; galaxy</div>
       </div>
+      <div class="strip" id="strip" role="group" aria-label="Wallpaper styles"></div>
     </section>
-    <div class="strip" id="strip" role="group" aria-label="The same galaxy in each style"></div>
 
     <section class="sect" id="catalogue">
-      <div class="lab">[ 7 galaxies &times; 6 styles ]</div>
-      <h2>Catalogue</h2>
-      <p>Seven galaxies imaged by the James Webb Space Telescope, each redrawn six ways as a desktop wallpaper. Every line, dot and stroke follows the galaxy&rsquo;s own light. Choose any tile to put it at the top.</p>
-<article class="row" data-row="0"><header><h3>Cigar Galaxy</h3><span class="lab">ursa major, 12 million light-years</span></header><div class="grid"><button class="tile pick" type="button" data-g="0" data-s="0" aria-label="Cigar Galaxy, contour map"><img src="img/contour/m82.jpg" alt="" loading="lazy" width="1280" height="720"><span class="n">01</span><span class="s">contour map</span></button><button class="tile pick" type="button" data-g="0" data-s="1" aria-label="Cigar Galaxy, scanlines"><img src="img/scanlines/m82.jpg" alt="" loading="lazy" width="1280" height="720"><span class="n">02</span><span class="s">scanlines</span></button><button class="tile pick" type="button" data-g="0" data-s="2" aria-label="Cigar Galaxy, screen print"><img src="img/riso/m82.jpg" alt="" loading="lazy" width="1280" height="720"><span class="n">03</span><span class="s">screen print</span></button><button class="tile pick" type="button" data-g="0" data-s="3" aria-label="Cigar Galaxy, halftone poster"><img src="img/halftone/m82.jpg" alt="" loading="lazy" width="1280" height="720"><span class="n">04</span><span class="s">halftone poster</span></button><button class="tile pick" type="button" data-g="0" data-s="4" aria-label="Cigar Galaxy, colour field"><img src="img/field/m82.jpg" alt="" loading="lazy" width="1280" height="720"><span class="n">05</span><span class="s">colour field</span></button><button class="tile pick" type="button" data-g="0" data-s="5" aria-label="Cigar Galaxy, particle field"><img src="img/particles/m82.jpg" alt="" loading="lazy" width="1280" height="720"><span class="n">06</span><span class="s">particle field</span></button></div></article>
-<article class="row" data-row="1"><header><h3>Phantom Galaxy</h3><span class="lab">pisces, 32 million light-years</span></header><div class="grid"><button class="tile pick" type="button" data-g="1" data-s="0" aria-label="Phantom Galaxy, contour map"><img src="img/contour/phantom.jpg" alt="" loading="lazy" width="1280" height="720"><span class="n">07</span><span class="s">contour map</span></button><button class="tile pick" type="button" data-g="1" data-s="1" aria-label="Phantom Galaxy, scanlines"><img src="img/scanlines/phantom.jpg" alt="" loading="lazy" width="1280" height="720"><span class="n">08</span><span class="s">scanlines</span></button><button class="tile pick" type="button" data-g="1" data-s="2" aria-label="Phantom Galaxy, screen print"><img src="img/riso/phantom.jpg" alt="" loading="lazy" width="1280" height="720"><span class="n">09</span><span class="s">screen print</span></button><button class="tile pick" type="button" data-g="1" data-s="3" aria-label="Phantom Galaxy, halftone poster"><img src="img/halftone/phantom.jpg" alt="" loading="lazy" width="1280" height="720"><span class="n">10</span><span class="s">halftone poster</span></button><button class="tile pick" type="button" data-g="1" data-s="4" aria-label="Phantom Galaxy, colour field"><img src="img/field/phantom.jpg" alt="" loading="lazy" width="1280" height="720"><span class="n">11</span><span class="s">colour field</span></button><button class="tile pick" type="button" data-g="1" data-s="5" aria-label="Phantom Galaxy, particle field"><img src="img/particles/phantom.jpg" alt="" loading="lazy" width="1280" height="720"><span class="n">12</span><span class="s">particle field</span></button></div></article>
-<article class="row" data-row="2"><header><h3>Arp 107</h3><span class="lab">leo minor, 465 million light-years</span></header><div class="grid"><button class="tile pick" type="button" data-g="2" data-s="0" aria-label="Arp 107, contour map"><img src="img/contour/arp107.jpg" alt="" loading="lazy" width="1280" height="720"><span class="n">13</span><span class="s">contour map</span></button><button class="tile pick" type="button" data-g="2" data-s="1" aria-label="Arp 107, scanlines"><img src="img/scanlines/arp107.jpg" alt="" loading="lazy" width="1280" height="720"><span class="n">14</span><span class="s">scanlines</span></button><button class="tile pick" type="button" data-g="2" data-s="2" aria-label="Arp 107, screen print"><img src="img/riso/arp107.jpg" alt="" loading="lazy" width="1280" height="720"><span class="n">15</span><span class="s">screen print</span></button><button class="tile pick" type="button" data-g="2" data-s="3" aria-label="Arp 107, halftone poster"><img src="img/halftone/arp107.jpg" alt="" loading="lazy" width="1280" height="720"><span class="n">16</span><span class="s">halftone poster</span></button><button class="tile pick" type="button" data-g="2" data-s="4" aria-label="Arp 107, colour field"><img src="img/field/arp107.jpg" alt="" loading="lazy" width="1280" height="720"><span class="n">17</span><span class="s">colour field</span></button><button class="tile pick" type="button" data-g="2" data-s="5" aria-label="Arp 107, particle field"><img src="img/particles/arp107.jpg" alt="" loading="lazy" width="1280" height="720"><span class="n">18</span><span class="s">particle field</span></button></div></article>
-<article class="row" data-row="3"><header><h3>IC 2163 &amp; NGC 2207</h3><span class="lab">canis major, 120 million light-years</span></header><div class="grid"><button class="tile pick" type="button" data-g="3" data-s="0" aria-label="IC 2163 &amp; NGC 2207, contour map"><img src="img/contour/twins.jpg" alt="" loading="lazy" width="1280" height="720"><span class="n">19</span><span class="s">contour map</span></button><button class="tile pick" type="button" data-g="3" data-s="1" aria-label="IC 2163 &amp; NGC 2207, scanlines"><img src="img/scanlines/twins.jpg" alt="" loading="lazy" width="1280" height="720"><span class="n">20</span><span class="s">scanlines</span></button><button class="tile pick" type="button" data-g="3" data-s="2" aria-label="IC 2163 &amp; NGC 2207, screen print"><img src="img/riso/twins.jpg" alt="" loading="lazy" width="1280" height="720"><span class="n">21</span><span class="s">screen print</span></button><button class="tile pick" type="button" data-g="3" data-s="3" aria-label="IC 2163 &amp; NGC 2207, halftone poster"><img src="img/halftone/twins.jpg" alt="" loading="lazy" width="1280" height="720"><span class="n">22</span><span class="s">halftone poster</span></button><button class="tile pick" type="button" data-g="3" data-s="4" aria-label="IC 2163 &amp; NGC 2207, colour field"><img src="img/field/twins.jpg" alt="" loading="lazy" width="1280" height="720"><span class="n">23</span><span class="s">colour field</span></button><button class="tile pick" type="button" data-g="3" data-s="5" aria-label="IC 2163 &amp; NGC 2207, particle field"><img src="img/particles/twins.jpg" alt="" loading="lazy" width="1280" height="720"><span class="n">24</span><span class="s">particle field</span></button></div></article>
-<article class="row" data-row="4"><header><h3>The Penguin and the Egg</h3><span class="lab">hydra, 326 million light-years</span></header><div class="grid"><button class="tile pick" type="button" data-g="4" data-s="0" aria-label="The Penguin and the Egg, contour map"><img src="img/contour/penguin.jpg" alt="" loading="lazy" width="1280" height="720"><span class="n">25</span><span class="s">contour map</span></button><button class="tile pick" type="button" data-g="4" data-s="1" aria-label="The Penguin and the Egg, scanlines"><img src="img/scanlines/penguin.jpg" alt="" loading="lazy" width="1280" height="720"><span class="n">26</span><span class="s">scanlines</span></button><button class="tile pick" type="button" data-g="4" data-s="2" aria-label="The Penguin and the Egg, screen print"><img src="img/riso/penguin.jpg" alt="" loading="lazy" width="1280" height="720"><span class="n">27</span><span class="s">screen print</span></button><button class="tile pick" type="button" data-g="4" data-s="3" aria-label="The Penguin and the Egg, halftone poster"><img src="img/halftone/penguin.jpg" alt="" loading="lazy" width="1280" height="720"><span class="n">28</span><span class="s">halftone poster</span></button><button class="tile pick" type="button" data-g="4" data-s="4" aria-label="The Penguin and the Egg, colour field"><img src="img/field/penguin.jpg" alt="" loading="lazy" width="1280" height="720"><span class="n">29</span><span class="s">colour field</span></button><button class="tile pick" type="button" data-g="4" data-s="5" aria-label="The Penguin and the Egg, particle field"><img src="img/particles/penguin.jpg" alt="" loading="lazy" width="1280" height="720"><span class="n">30</span><span class="s">particle field</span></button></div></article>
-<article class="row" data-row="5"><header><h3>Centaurus A</h3><span class="lab">centaurus, 11 million light-years</span></header><div class="grid"><button class="tile pick" type="button" data-g="5" data-s="0" aria-label="Centaurus A, contour map"><img src="img/contour/centaurus.jpg" alt="" loading="lazy" width="1280" height="720"><span class="n">31</span><span class="s">contour map</span></button><button class="tile pick" type="button" data-g="5" data-s="1" aria-label="Centaurus A, scanlines"><img src="img/scanlines/centaurus.jpg" alt="" loading="lazy" width="1280" height="720"><span class="n">32</span><span class="s">scanlines</span></button><button class="tile pick" type="button" data-g="5" data-s="2" aria-label="Centaurus A, screen print"><img src="img/riso/centaurus.jpg" alt="" loading="lazy" width="1280" height="720"><span class="n">33</span><span class="s">screen print</span></button><button class="tile pick" type="button" data-g="5" data-s="3" aria-label="Centaurus A, halftone poster"><img src="img/halftone/centaurus.jpg" alt="" loading="lazy" width="1280" height="720"><span class="n">34</span><span class="s">halftone poster</span></button><button class="tile pick" type="button" data-g="5" data-s="4" aria-label="Centaurus A, colour field"><img src="img/field/centaurus.jpg" alt="" loading="lazy" width="1280" height="720"><span class="n">35</span><span class="s">colour field</span></button><button class="tile pick" type="button" data-g="5" data-s="5" aria-label="Centaurus A, particle field"><img src="img/particles/centaurus.jpg" alt="" loading="lazy" width="1280" height="720"><span class="n">36</span><span class="s">particle field</span></button></div></article>
-<article class="row" data-row="6"><header><h3>Sombrero Galaxy</h3><span class="lab">virgo, 30 million light-years</span></header><div class="grid"><button class="tile pick" type="button" data-g="6" data-s="0" aria-label="Sombrero Galaxy, contour map"><img src="img/contour/sombrero.jpg" alt="" loading="lazy" width="1280" height="720"><span class="n">37</span><span class="s">contour map</span></button><button class="tile pick" type="button" data-g="6" data-s="1" aria-label="Sombrero Galaxy, scanlines"><img src="img/scanlines/sombrero.jpg" alt="" loading="lazy" width="1280" height="720"><span class="n">38</span><span class="s">scanlines</span></button><button class="tile pick" type="button" data-g="6" data-s="2" aria-label="Sombrero Galaxy, screen print"><img src="img/riso/sombrero.jpg" alt="" loading="lazy" width="1280" height="720"><span class="n">39</span><span class="s">screen print</span></button><button class="tile pick" type="button" data-g="6" data-s="3" aria-label="Sombrero Galaxy, halftone poster"><img src="img/halftone/sombrero.jpg" alt="" loading="lazy" width="1280" height="720"><span class="n">40</span><span class="s">halftone poster</span></button><button class="tile pick" type="button" data-g="6" data-s="4" aria-label="Sombrero Galaxy, colour field"><img src="img/field/sombrero.jpg" alt="" loading="lazy" width="1280" height="720"><span class="n">41</span><span class="s">colour field</span></button><button class="tile pick" type="button" data-g="6" data-s="5" aria-label="Sombrero Galaxy, particle field"><img src="img/particles/sombrero.jpg" alt="" loading="lazy" width="1280" height="720"><span class="n">42</span><span class="s">particle field</span></button></div></article>
+      <header class="sectionhead">
+        <h2>Catalogue</h2>
+        <div class="modes" role="group" aria-label="Catalogue view">
+          <button id="wall" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 0h9v9H0zM11 0h5v9h-5zM0 11h5v5H0zM7 11h9v5H7z"/></svg>Wall</button>
+          <button id="index" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1h16v2H0zM0 7h16v2H0zM0 13h16v2H0z"/></svg>Index</button>
+        </div>
+      </header>
+      <div class="filters" id="filters" role="group" aria-label="Filter by style">
+        <button type="button" data-filter="all" aria-pressed="true">All 42</button>
+<button type="button" data-filter="0" aria-pressed="false">Contour map</button>
+<button type="button" data-filter="1" aria-pressed="false">Scanlines</button>
+<button type="button" data-filter="2" aria-pressed="false">Screen print</button>
+<button type="button" data-filter="3" aria-pressed="false">Halftone poster</button>
+<button type="button" data-filter="4" aria-pressed="false">Colour field</button>
+<button type="button" data-filter="5" aria-pressed="false">Particle field</button>
+      </div>
+      <div id="prints">
+<button class="pick large" type="button" data-g="1" data-s="2" aria-label="Phantom Galaxy, Screen print" title="Phantom Galaxy, Screen print"><img src="img/riso/phantom.jpg" alt="" loading="lazy" width="1280" height="720"><span class="legend"><small>09</small><span>Phantom Galaxy<em>Screen print</em></span></span></button>
+<button class="pick" type="button" data-g="0" data-s="1" aria-label="Cigar Galaxy, Scanlines" title="Cigar Galaxy, Scanlines"><img src="img/scanlines/m82.jpg" alt="" loading="lazy" width="1280" height="720"><span class="legend"><small>02</small><span>Cigar Galaxy<em>Scanlines</em></span></span></button>
+<button class="pick" type="button" data-g="6" data-s="3" aria-label="Sombrero Galaxy, Halftone poster" title="Sombrero Galaxy, Halftone poster"><img src="img/halftone/sombrero.jpg" alt="" loading="lazy" width="1280" height="720"><span class="legend"><small>40</small><span>Sombrero Galaxy<em>Halftone poster</em></span></span></button>
+<button class="pick" type="button" data-g="5" data-s="4" aria-label="Centaurus A, Colour field" title="Centaurus A, Colour field"><img src="img/field/centaurus.jpg" alt="" loading="lazy" width="1280" height="720"><span class="legend"><small>35</small><span>Centaurus A<em>Colour field</em></span></span></button>
+<button class="pick" type="button" data-g="4" data-s="0" aria-label="The Penguin and the Egg, Contour map" title="The Penguin and the Egg, Contour map"><img src="img/contour/penguin.jpg" alt="" loading="lazy" width="1280" height="720"><span class="legend"><small>25</small><span>The Penguin and the Egg<em>Contour map</em></span></span></button>
+<button class="pick" type="button" data-g="3" data-s="5" aria-label="IC 2163 &amp; NGC 2207, Particle field" title="IC 2163 &amp; NGC 2207, Particle field"><img src="img/particles/twins.jpg" alt="" loading="lazy" width="1280" height="720"><span class="legend"><small>24</small><span>IC 2163 &amp; NGC 2207<em>Particle field</em></span></span></button>
+<button class="pick" type="button" data-g="0" data-s="0" aria-label="Cigar Galaxy, Contour map" title="Cigar Galaxy, Contour map"><img src="img/contour/m82.jpg" alt="" loading="lazy" width="1280" height="720"><span class="legend"><small>01</small><span>Cigar Galaxy<em>Contour map</em></span></span></button>
+<button class="pick large" type="button" data-g="2" data-s="2" aria-label="Arp 107, Screen print" title="Arp 107, Screen print"><img src="img/riso/arp107.jpg" alt="" loading="lazy" width="1280" height="720"><span class="legend"><small>15</small><span>Arp 107<em>Screen print</em></span></span></button>
+<button class="pick" type="button" data-g="6" data-s="1" aria-label="Sombrero Galaxy, Scanlines" title="Sombrero Galaxy, Scanlines"><img src="img/scanlines/sombrero.jpg" alt="" loading="lazy" width="1280" height="720"><span class="legend"><small>38</small><span>Sombrero Galaxy<em>Scanlines</em></span></span></button>
+<button class="pick" type="button" data-g="1" data-s="3" aria-label="Phantom Galaxy, Halftone poster" title="Phantom Galaxy, Halftone poster"><img src="img/halftone/phantom.jpg" alt="" loading="lazy" width="1280" height="720"><span class="legend"><small>10</small><span>Phantom Galaxy<em>Halftone poster</em></span></span></button>
+<button class="pick" type="button" data-g="5" data-s="2" aria-label="Centaurus A, Screen print" title="Centaurus A, Screen print"><img src="img/riso/centaurus.jpg" alt="" loading="lazy" width="1280" height="720"><span class="legend"><small>33</small><span>Centaurus A<em>Screen print</em></span></span></button>
+<button class="pick" type="button" data-g="3" data-s="3" aria-label="IC 2163 &amp; NGC 2207, Halftone poster" title="IC 2163 &amp; NGC 2207, Halftone poster"><img src="img/halftone/twins.jpg" alt="" loading="lazy" width="1280" height="720"><span class="legend"><small>22</small><span>IC 2163 &amp; NGC 2207<em>Halftone poster</em></span></span></button>
+<button class="pick" type="button" data-g="0" data-s="5" aria-label="Cigar Galaxy, Particle field" title="Cigar Galaxy, Particle field"><img src="img/particles/m82.jpg" alt="" loading="lazy" width="1280" height="720"><span class="legend"><small>06</small><span>Cigar Galaxy<em>Particle field</em></span></span></button>
+<button class="pick" type="button" data-g="2" data-s="1" aria-label="Arp 107, Scanlines" title="Arp 107, Scanlines"><img src="img/scanlines/arp107.jpg" alt="" loading="lazy" width="1280" height="720"><span class="legend"><small>14</small><span>Arp 107<em>Scanlines</em></span></span></button>
+<button class="pick" type="button" data-g="4" data-s="4" aria-label="The Penguin and the Egg, Colour field" title="The Penguin and the Egg, Colour field"><img src="img/field/penguin.jpg" alt="" loading="lazy" width="1280" height="720"><span class="legend"><small>29</small><span>The Penguin and the Egg<em>Colour field</em></span></span></button>
+<button class="pick large" type="button" data-g="6" data-s="0" aria-label="Sombrero Galaxy, Contour map" title="Sombrero Galaxy, Contour map"><img src="img/contour/sombrero.jpg" alt="" loading="lazy" width="1280" height="720"><span class="legend"><small>37</small><span>Sombrero Galaxy<em>Contour map</em></span></span></button>
+<button class="pick" type="button" data-g="2" data-s="4" aria-label="Arp 107, Colour field" title="Arp 107, Colour field"><img src="img/field/arp107.jpg" alt="" loading="lazy" width="1280" height="720"><span class="legend"><small>17</small><span>Arp 107<em>Colour field</em></span></span></button>
+<button class="pick" type="button" data-g="4" data-s="2" aria-label="The Penguin and the Egg, Screen print" title="The Penguin and the Egg, Screen print"><img src="img/riso/penguin.jpg" alt="" loading="lazy" width="1280" height="720"><span class="legend"><small>27</small><span>The Penguin and the Egg<em>Screen print</em></span></span></button>
+<button class="pick" type="button" data-g="0" data-s="2" aria-label="Cigar Galaxy, Screen print" title="Cigar Galaxy, Screen print"><img src="img/riso/m82.jpg" alt="" loading="lazy" width="1280" height="720"><span class="legend"><small>03</small><span>Cigar Galaxy<em>Screen print</em></span></span></button>
+<button class="pick large" type="button" data-g="1" data-s="5" aria-label="Phantom Galaxy, Particle field" title="Phantom Galaxy, Particle field"><img src="img/particles/phantom.jpg" alt="" loading="lazy" width="1280" height="720"><span class="legend"><small>12</small><span>Phantom Galaxy<em>Particle field</em></span></span></button>
+<button class="pick" type="button" data-g="5" data-s="0" aria-label="Centaurus A, Contour map" title="Centaurus A, Contour map"><img src="img/contour/centaurus.jpg" alt="" loading="lazy" width="1280" height="720"><span class="legend"><small>31</small><span>Centaurus A<em>Contour map</em></span></span></button>
+<button class="pick" type="button" data-g="3" data-s="4" aria-label="IC 2163 &amp; NGC 2207, Colour field" title="IC 2163 &amp; NGC 2207, Colour field"><img src="img/field/twins.jpg" alt="" loading="lazy" width="1280" height="720"><span class="legend"><small>23</small><span>IC 2163 &amp; NGC 2207<em>Colour field</em></span></span></button>
+<button class="pick" type="button" data-g="2" data-s="3" aria-label="Arp 107, Halftone poster" title="Arp 107, Halftone poster"><img src="img/halftone/arp107.jpg" alt="" loading="lazy" width="1280" height="720"><span class="legend"><small>16</small><span>Arp 107<em>Halftone poster</em></span></span></button>
+<button class="pick" type="button" data-g="4" data-s="1" aria-label="The Penguin and the Egg, Scanlines" title="The Penguin and the Egg, Scanlines"><img src="img/scanlines/penguin.jpg" alt="" loading="lazy" width="1280" height="720"><span class="legend"><small>26</small><span>The Penguin and the Egg<em>Scanlines</em></span></span></button>
+<button class="pick" type="button" data-g="6" data-s="4" aria-label="Sombrero Galaxy, Colour field" title="Sombrero Galaxy, Colour field"><img src="img/field/sombrero.jpg" alt="" loading="lazy" width="1280" height="720"><span class="legend"><small>41</small><span>Sombrero Galaxy<em>Colour field</em></span></span></button>
+<button class="pick" type="button" data-g="1" data-s="0" aria-label="Phantom Galaxy, Contour map" title="Phantom Galaxy, Contour map"><img src="img/contour/phantom.jpg" alt="" loading="lazy" width="1280" height="720"><span class="legend"><small>07</small><span>Phantom Galaxy<em>Contour map</em></span></span></button>
+<button class="pick large" type="button" data-g="3" data-s="2" aria-label="IC 2163 &amp; NGC 2207, Screen print" title="IC 2163 &amp; NGC 2207, Screen print"><img src="img/riso/twins.jpg" alt="" loading="lazy" width="1280" height="720"><span class="legend"><small>21</small><span>IC 2163 &amp; NGC 2207<em>Screen print</em></span></span></button>
+<button class="pick" type="button" data-g="5" data-s="3" aria-label="Centaurus A, Halftone poster" title="Centaurus A, Halftone poster"><img src="img/halftone/centaurus.jpg" alt="" loading="lazy" width="1280" height="720"><span class="legend"><small>34</small><span>Centaurus A<em>Halftone poster</em></span></span></button>
+<button class="pick" type="button" data-g="2" data-s="5" aria-label="Arp 107, Particle field" title="Arp 107, Particle field"><img src="img/particles/arp107.jpg" alt="" loading="lazy" width="1280" height="720"><span class="legend"><small>18</small><span>Arp 107<em>Particle field</em></span></span></button>
+<button class="pick" type="button" data-g="1" data-s="1" aria-label="Phantom Galaxy, Scanlines" title="Phantom Galaxy, Scanlines"><img src="img/scanlines/phantom.jpg" alt="" loading="lazy" width="1280" height="720"><span class="legend"><small>08</small><span>Phantom Galaxy<em>Scanlines</em></span></span></button>
+<button class="pick" type="button" data-g="6" data-s="2" aria-label="Sombrero Galaxy, Screen print" title="Sombrero Galaxy, Screen print"><img src="img/riso/sombrero.jpg" alt="" loading="lazy" width="1280" height="720"><span class="legend"><small>39</small><span>Sombrero Galaxy<em>Screen print</em></span></span></button>
+<button class="pick large" type="button" data-g="4" data-s="5" aria-label="The Penguin and the Egg, Particle field" title="The Penguin and the Egg, Particle field"><img src="img/particles/penguin.jpg" alt="" loading="lazy" width="1280" height="720"><span class="legend"><small>30</small><span>The Penguin and the Egg<em>Particle field</em></span></span></button>
+<button class="pick" type="button" data-g="0" data-s="3" aria-label="Cigar Galaxy, Halftone poster" title="Cigar Galaxy, Halftone poster"><img src="img/halftone/m82.jpg" alt="" loading="lazy" width="1280" height="720"><span class="legend"><small>04</small><span>Cigar Galaxy<em>Halftone poster</em></span></span></button>
+<button class="pick" type="button" data-g="2" data-s="0" aria-label="Arp 107, Contour map" title="Arp 107, Contour map"><img src="img/contour/arp107.jpg" alt="" loading="lazy" width="1280" height="720"><span class="legend"><small>13</small><span>Arp 107<em>Contour map</em></span></span></button>
+<button class="pick" type="button" data-g="5" data-s="5" aria-label="Centaurus A, Particle field" title="Centaurus A, Particle field"><img src="img/particles/centaurus.jpg" alt="" loading="lazy" width="1280" height="720"><span class="legend"><small>36</small><span>Centaurus A<em>Particle field</em></span></span></button>
+<button class="pick" type="button" data-g="1" data-s="4" aria-label="Phantom Galaxy, Colour field" title="Phantom Galaxy, Colour field"><img src="img/field/phantom.jpg" alt="" loading="lazy" width="1280" height="720"><span class="legend"><small>11</small><span>Phantom Galaxy<em>Colour field</em></span></span></button>
+<button class="pick" type="button" data-g="5" data-s="1" aria-label="Centaurus A, Scanlines" title="Centaurus A, Scanlines"><img src="img/scanlines/centaurus.jpg" alt="" loading="lazy" width="1280" height="720"><span class="legend"><small>32</small><span>Centaurus A<em>Scanlines</em></span></span></button>
+<button class="pick" type="button" data-g="4" data-s="3" aria-label="The Penguin and the Egg, Halftone poster" title="The Penguin and the Egg, Halftone poster"><img src="img/halftone/penguin.jpg" alt="" loading="lazy" width="1280" height="720"><span class="legend"><small>28</small><span>The Penguin and the Egg<em>Halftone poster</em></span></span></button>
+<button class="pick" type="button" data-g="6" data-s="5" aria-label="Sombrero Galaxy, Particle field" title="Sombrero Galaxy, Particle field"><img src="img/particles/sombrero.jpg" alt="" loading="lazy" width="1280" height="720"><span class="legend"><small>42</small><span>Sombrero Galaxy<em>Particle field</em></span></span></button>
+<button class="pick" type="button" data-g="0" data-s="4" aria-label="Cigar Galaxy, Colour field" title="Cigar Galaxy, Colour field"><img src="img/field/m82.jpg" alt="" loading="lazy" width="1280" height="720"><span class="legend"><small>05</small><span>Cigar Galaxy<em>Colour field</em></span></span></button>
+<button class="pick" type="button" data-g="3" data-s="0" aria-label="IC 2163 &amp; NGC 2207, Contour map" title="IC 2163 &amp; NGC 2207, Contour map"><img src="img/contour/twins.jpg" alt="" loading="lazy" width="1280" height="720"><span class="legend"><small>19</small><span>IC 2163 &amp; NGC 2207<em>Contour map</em></span></span></button>
+<button class="pick" type="button" data-g="3" data-s="1" aria-label="IC 2163 &amp; NGC 2207, Scanlines" title="IC 2163 &amp; NGC 2207, Scanlines"><img src="img/scanlines/twins.jpg" alt="" loading="lazy" width="1280" height="720"><span class="legend"><small>20</small><span>IC 2163 &amp; NGC 2207<em>Scanlines</em></span></span></button>
+      </div>
+      <div id="byGalaxy" hidden>
+<article class="row"><h3>Cigar Galaxy<small>Ursa Major · 12 million light-years</small></h3><div class="sheets"></div></article>
+<article class="row"><h3>Phantom Galaxy<small>Pisces · 32 million light-years</small></h3><div class="sheets"></div></article>
+<article class="row"><h3>Arp 107<small>Leo Minor · 465 million light-years</small></h3><div class="sheets"></div></article>
+<article class="row"><h3>IC 2163 &amp; NGC 2207<small>Canis Major · 120 million light-years</small></h3><div class="sheets"></div></article>
+<article class="row"><h3>The Penguin and the Egg<small>Hydra · 326 million light-years</small></h3><div class="sheets"></div></article>
+<article class="row"><h3>Centaurus A<small>Centaurus · 11 million light-years</small></h3><div class="sheets"></div></article>
+<article class="row"><h3>Sombrero Galaxy<small>Virgo · 30 million light-years</small></h3><div class="sheets"></div></article>
+      </div>
     </section>
 
     <section class="sect" id="render">
-      <div class="lab">[ the command-line tool ]</div>
-      <h2>Render</h2>
-      <p>One command puts a finished 4K wallpaper on your desktop. Or draw them yourself: <code class="lab">webb render</code> fetches the Webb images and draws all 42 at 4K, or any 16:9 size, in about 80 seconds on an M-series Mac. Each style keeps a tuning table per galaxy in <code class="lab">webb/styles/</code>.</p>
-      <div class="steps">
-<div class="tile pale step"><span class="n">1</span><h3>install</h3><code>uv tool install git+https://github.com/Deeptanshuu/webb-reforged</code><button class="lab copy" type="button" data-cmd="uv tool install git+https://github.com/Deeptanshuu/webb-reforged">copy [+]</button></div>
-<div class="tile pale step"><span class="n">2</span><h3>set one</h3><code>webb wallpaper phantom riso</code><button class="lab copy" type="button" data-cmd="webb wallpaper phantom riso">copy [+]</button></div>
-<div class="tile pale step"><span class="n">3</span><h3>render all</h3><code>webb render</code><button class="lab copy" type="button" data-cmd="webb render">copy [+]</button></div>
-<div class="tile pale step"><span class="n">4</span><h3>any size</h3><code>webb render -s riso -g phantom --width 5120</code><button class="lab copy" type="button" data-cmd="webb render -s riso -g phantom --width 5120">copy [+]</button></div>
+      <div class="workbench">
+        <div class="settings">
+          <h2>Render</h2>
+          <p>Choose a print and copy the command to run in your terminal.</p>
+          <div class="fields">
+            <label>Galaxy<select id="subject"><option value="0">Cigar Galaxy</option><option value="1">Phantom Galaxy</option><option value="2">Arp 107</option><option value="3">IC 2163 &amp; NGC 2207</option><option value="4">The Penguin and the Egg</option><option value="5">Centaurus A</option><option value="6">Sombrero Galaxy</option></select></label>
+            <label>Style<select id="style"><option value="0">Contour map</option><option value="1">Scanlines</option><option value="2">Screen print</option><option value="3">Halftone poster</option><option value="4">Colour field</option><option value="5">Particle field</option></select></label>
+            <label>Output<select id="output">
+              <option value="3840">4K · 3840 × 2160</option>
+              <option value="5120">5K · 5120 × 2880</option>
+              <option value="2560">QHD · 2560 × 1440</option>
+              <option value="1920">HD · 1920 × 1080</option>
+              <option value="download">Download 4K JPEG</option>
+              <option value="all">Render all 42 at 4K</option>
+            </select></label>
+          </div>
+          <div class="command"><code id="cmd"></code><button type="button" data-copy="cmd">Copy</button></div>
+          <p id="destination" aria-live="polite"></p>
+          <details id="install"><summary>Install the command-line tool</summary>
+            <p>Run once with <a href="https://docs.astral.sh/uv/">uv</a> installed.</p>
+            <div class="command"><code id="setup">uv tool install git+https://github.com/Deeptanshuu/webb-reforged</code><button type="button" data-copy="setup">Copy</button></div>
+          </details>
+        </div>
+        <figure class="proof">
+          <div class="paper"><img id="sample" alt="" loading="lazy" width="1280" height="720"></div>
+          <figcaption><span id="proofName"></span><span id="size"></span></figcaption>
+        </figure>
       </div>
     </section>
 
     <section class="sect" id="credits">
-      <div class="lab">[ credits ]</div>
-      <h2>Credits</h2>
-      <p>Source images from the NASA, ESA and CSA James Webb Space Telescope, via ESA/Webb under CC BY 4.0. Names, distances and coordinates come from each image&rsquo;s ESA/Webb page. The wallpapers are artistic redrawings, not scientific images.</p>
-      <div class="crows">
-<div class="crow"><div class="cname">Cigar Galaxy</div><div class="cbody">NASA, ESA, CSA, A. Smercina (STScI), T. Williams (University of Manchester), A. Pagan (STScI) <a class="lab" href="https://esawebb.org/images/weic2612a/">[weic2612a]</a></div></div>
-<div class="crow"><div class="cname">Phantom Galaxy</div><div class="cbody">ESA/Webb, NASA &amp; CSA, A. Adamo (Stockholm University) and the FEAST JWST team <a class="lab" href="https://esawebb.org/images/potm2410a/">[potm2410a]</a></div></div>
-<div class="crow"><div class="cname">Arp 107</div><div class="cbody">NASA, ESA, CSA, STScI <a class="lab" href="https://esawebb.org/images/weic2423a/">[weic2423a]</a></div></div>
-<div class="crow"><div class="cname">IC 2163 &amp; NGC 2207</div><div class="cbody">NASA, ESA, CSA, STScI <a class="lab" href="https://esawebb.org/images/weic2426a/">[weic2426a]</a></div></div>
-<div class="crow"><div class="cname">The Penguin and the Egg</div><div class="cbody">NASA, ESA, CSA, STScI <a class="lab" href="https://esawebb.org/images/weic2420a/">[weic2420a]</a></div></div>
-<div class="crow"><div class="cname">Centaurus A</div><div class="cbody">NASA, ESA, CSA, STScI, A. Pagan (STScI), J. DePasquale (STScI), M. García Marín (ESA/STScI) <a class="lab" href="https://esawebb.org/images/weic2615a/">[weic2615a]</a></div></div>
-<div class="crow"><div class="cname">Sombrero Galaxy</div><div class="cbody">NASA, ESA, CSA, STScI</div></div>
+      <header class="sectionhead">
+        <h2>Credits</h2>
+        <p>Each print starts with a James Webb Space Telescope image. Pick a galaxy to copy its credit and <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 licence</a>.</p>
+      </header>
+      <div class="sources">
+        <div id="galaxies" role="group" aria-label="Image credits by galaxy">
+<button type="button" data-credit="0" aria-label="Cigar Galaxy" aria-pressed="false"><img src="img/particles/m82.jpg" width="88" height="50" alt="" loading="lazy"><span>Cigar Galaxy</span><small>M82</small></button>
+<button type="button" data-credit="1" aria-label="Phantom Galaxy" aria-pressed="false"><img src="img/particles/phantom.jpg" width="88" height="50" alt="" loading="lazy"><span>Phantom Galaxy</span><small>M74</small></button>
+<button type="button" data-credit="2" aria-label="Arp 107" aria-pressed="false"><img src="img/particles/arp107.jpg" width="88" height="50" alt="" loading="lazy"><span>Arp 107</span><small>ARP 107</small></button>
+<button type="button" data-credit="3" aria-label="IC 2163 &amp; NGC 2207" aria-pressed="false"><img src="img/particles/twins.jpg" width="88" height="50" alt="" loading="lazy"><span>IC 2163 &amp; NGC 2207</span><small>IC 2163</small></button>
+<button type="button" data-credit="4" aria-label="The Penguin and the Egg" aria-pressed="false"><img src="img/particles/penguin.jpg" width="88" height="50" alt="" loading="lazy"><span>The Penguin and the Egg</span><small>ARP 142</small></button>
+<button type="button" data-credit="5" aria-label="Centaurus A" aria-pressed="false"><img src="img/particles/centaurus.jpg" width="88" height="50" alt="" loading="lazy"><span>Centaurus A</span><small>CEN A</small></button>
+<button type="button" data-credit="6" aria-label="Sombrero Galaxy" aria-pressed="false"><img src="img/particles/sombrero.jpg" width="88" height="50" alt="" loading="lazy"><span>Sombrero Galaxy</span><small>M104</small></button>
+        </div>
+        <div class="source">
+          <div id="byline" aria-live="polite">
+<article hidden><img src="img/particles/m82.jpg" alt="" loading="lazy"><h3>Cigar Galaxy</h3><p>NASA, ESA, CSA, A. Smercina (STScI), T. Williams (University of Manchester), A. Pagan (STScI)</p><a href="https://esawebb.org/images/weic2612a/">weic2612a ↗</a></article>
+<article hidden><img src="img/particles/phantom.jpg" alt="" loading="lazy"><h3>Phantom Galaxy</h3><p>ESA/Webb, NASA &amp; CSA, A. Adamo (Stockholm University) and the FEAST JWST team</p><a href="https://esawebb.org/images/potm2410a/">potm2410a ↗</a></article>
+<article hidden><img src="img/particles/arp107.jpg" alt="" loading="lazy"><h3>Arp 107</h3><p>NASA, ESA, CSA, STScI</p><a href="https://esawebb.org/images/weic2423a/">weic2423a ↗</a></article>
+<article hidden><img src="img/particles/twins.jpg" alt="" loading="lazy"><h3>IC 2163 &amp; NGC 2207</h3><p>NASA, ESA, CSA, STScI</p><a href="https://esawebb.org/images/weic2426a/">weic2426a ↗</a></article>
+<article hidden><img src="img/particles/penguin.jpg" alt="" loading="lazy"><h3>The Penguin and the Egg</h3><p>NASA, ESA, CSA, STScI</p><a href="https://esawebb.org/images/weic2420a/">weic2420a ↗</a></article>
+<article hidden><img src="img/particles/centaurus.jpg" alt="" loading="lazy"><h3>Centaurus A</h3><p>NASA, ESA, CSA, STScI, A. Pagan (STScI), J. DePasquale (STScI), M. García Marín (ESA/STScI)</p><a href="https://esawebb.org/images/weic2615a/">weic2615a ↗</a></article>
+<article hidden><img src="img/particles/sombrero.jpg" alt="" loading="lazy"><h3>Sombrero Galaxy</h3><p>NASA, ESA, CSA, STScI</p><a href="https://github.com/Deeptanshuu/webb-reforged/releases/download/v2.0/source-sombrero_jwst.jpg">M104 source image ↗</a></article>
+          </div>
+          <button id="copyCredit">Copy credit</button>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="foot">
-    <p>Code under the MIT licence. Wallpapers under CC BY 4.0: keep the credit line when you share them. Made by <a href="https://deeptanshu.tech">Deeptanshu</a>.</p>
+    <p>Code under the MIT licence. Keep the credit line when sharing a wallpaper. Made by <a href="https://deeptanshu.tech">Deeptanshu</a>.</p>
     <div class="lab">webb reforged<br><a href="https://github.com/Deeptanshuu/webb-reforged">github.com/Deeptanshuu/webb-reforged</a></div>
   </footer>
 </div>
 <dialog id="lb" tabindex="-1" aria-label="Wallpaper in full screen">
-  <div class="lbbar lab"><span id="lbname"></span><span><a id="lbdl" href="#">download 4k [+]</a><button type="button" id="lbclose">close [esc]</button></span></div>
+  <div class="lbbar lab"><span id="lbname"></span><span><a id="lbdl" href="#">Download 4K</a><button type="button" id="lbclose">Close [esc]</button></span></div>
   <img id="lbimg" alt="">
 </dialog>
 <script>
 const REL="https://github.com/Deeptanshuu/webb-reforged/releases/download/v2.0";
-const S=[{"key": "contour", "name": "Contour map", "desc": "isophote lines and tinted bands, printed-map furniture"}, {"key": "scanlines", "name": "Scanlines", "desc": "stacked ridgelines with hidden-line occlusion"}, {"key": "riso", "name": "Screen print", "desc": "three spot inks, misregistered, on paper"}, {"key": "halftone", "name": "Halftone poster", "desc": "Swiss poster: dot screen, big type, info row"}, {"key": "field", "name": "Colour field", "desc": "domain-warped soft colour, OS-wallpaper calm"}, {"key": "particles", "name": "Particle field", "desc": "strokes flowing along the galaxy's own structure"}];
+const S=[{"key": "contour", "name": "Contour map", "desc": "Each line joins points of equal brightness, like elevations on a map."}, {"key": "scanlines", "name": "Scanlines", "desc": "Each ridge follows one row of the image. The brighter the light, the higher the peak."}, {"key": "riso", "name": "Screen print", "desc": "Three inks overlap slightly out of register, leaving a fringe of colour at the edges."}, {"key": "halftone", "name": "Halftone poster", "desc": "Two layers of dots, one turned 45\u00b0 and the other 15\u00b0, separate the fine detail from the glow."}, {"key": "field", "name": "Colour field", "desc": "Soft bands of colour curl around the bright core as the finer details blur away."}, {"key": "particles", "name": "Particle field", "desc": "Short strokes follow the filaments of the galaxy and gather where the light is strongest."}];
 const G=[{"key": "m82", "name": "Cigar Galaxy", "cat": "NGC 3034", "dist": "12 million light-years", "con": "Ursa Major", "ra": "09h 55m 54s", "dec": "+69° 40′ 51″", "inst": "NIRCam"}, {"key": "phantom", "name": "Phantom Galaxy", "cat": "NGC 628", "dist": "32 million light-years", "con": "Pisces", "ra": "01h 36m 42s", "dec": "+15° 47′ 00″", "inst": "MIRI + NIRCam"}, {"key": "arp107", "name": "Arp 107", "cat": "", "dist": "465 million light-years", "con": "Leo Minor", "ra": "10h 52m 17s", "dec": "+30° 03′ 51″", "inst": "MIRI + NIRCam"}, {"key": "twins", "name": "IC 2163 & NGC 2207", "cat": "", "dist": "120 million light-years", "con": "Canis Major", "ra": "06h 16m 25s", "dec": "−21° 22′ 29″", "inst": "JWST"}, {"key": "penguin", "name": "The Penguin and the Egg", "cat": "NGC 2936 & NGC 2937", "dist": "326 million light-years", "con": "Hydra", "ra": "09h 37m 43s", "dec": "+02° 45′ 24″", "inst": "MIRI + NIRCam"}, {"key": "centaurus", "name": "Centaurus A", "cat": "NGC 5128", "dist": "11 million light-years", "con": "Centaurus", "ra": "13h 25m 27s", "dec": "−43° 01′ 30″", "inst": "MIRI"}, {"key": "sombrero", "name": "Sombrero Galaxy", "cat": "NGC 4594", "dist": "30 million light-years", "con": "Virgo", "ra": "12h 39m 59s", "dec": "−11° 37′ 23″", "inst": "JWST"}];
-
-(() => {
-  const $ = (id) => document.getElementById(id)
-  const N = G.length, NS = S.length
-  const src = (g, s) => `img/${S[s].key}/${G[g].key}.jpg`
-  const no = (g, s) => String(g * NS + s + 1).padStart(2, '0')
-  const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;')
-  const dl = (g, s) => `${REL}/webb-${G[g].key}-${S[s].key}-4k.jpg`
-  const lb = $('lb'), lbimg = $('lbimg')
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
-  let g = 0, s = 0
-
-  // The shelf holds three copies of the titles so it never runs out at either end.
-  $('track').innerHTML = [0, 1, 2].map((c) => G.map((x, i) => `<button type="button" data-g="${i}"${c === 1 ? '' : ' tabindex="-1" aria-hidden="true"'}>${esc(x.name)}<sup class="note">(${x.dist})</sup></button>`).join('')).join('')
-  $('strip').innerHTML = S.map((x, i) => `<button type="button" data-s="${i}"><span class="tile"><img alt="" width="1280" height="720"><span class="n"></span></span><span class="cap">${x.name.toLowerCase()}</span></button>`).join('')
-
-  const track = $('track')
-  let at = N, back
-  const place = (i) => {
-    const el = track.children[i], w = track.parentElement.clientWidth
-    track.style.transform = `translateX(${Math.round(w / 2 - el.offsetLeft - el.offsetWidth / 2)}px)`
-  }
-  const jump = (i) => { track.style.transition = 'none'; place(i); track.offsetWidth; track.style.transition = '' }
-  const centre = (slide) => {
-    clearTimeout(back)
-    if (slide !== true) return jump(at = N + g)
-    const from = at % N, d = ((g - from + N + 3) % N) - 3
-    at = N + from; jump(at); at += d; place(at)
-    back = setTimeout(() => jump(at = N + g), 520)
-  }
-
-  const show = (first) => {
-    const x = G[g], y = S[s], u = src(g, s), hero = $('hero')
-    if (!first) { $('under').src = hero.currentSrc || u; hero.style.animation = 'none'; hero.onload = () => { hero.offsetWidth; hero.style.animation = '' } }
-    hero.src = u; hero.alt = `${x.name} drawn as a ${y.name.toLowerCase()}`
-    $('open').href = u
-    $('dl').href = dl(g, s); $('lbdl').href = dl(g, s)
-    $('num').textContent = `${no(g, s)} of ${N * NS}`
-    if (lb.open) fill()
-    $('title').textContent = y.name.toLowerCase()
-    $('desc').textContent = y.desc.charAt(0).toUpperCase() + y.desc.slice(1) + '.'
-    const facts = [['galaxy', x.name], ['catalogue', x.cat], ['distance', x.dist], ['constellation', x.con], ['right ascension', x.ra], ['declination', x.dec], ['instrument', x.inst]].filter((f) => f[1])
-    $('facts').innerHTML = facts.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')
-    document.querySelectorAll('#strip button').forEach((b, i) => {
-      b.setAttribute('aria-pressed', i === s); b.setAttribute('aria-label', `${x.name}, ${S[i].name.toLowerCase()}`)
-      const im = b.querySelector('img'); im.src = src(g, i); b.querySelector('.n').textContent = no(g, i)
-    })
-    document.querySelectorAll('#track [data-g]').forEach((b) => b.setAttribute('aria-current', +b.dataset.g === g))
-    document.querySelectorAll('.pick').forEach((b) => b.classList.toggle('on', +b.dataset.g === g && +b.dataset.s === s))
-    document.querySelectorAll('.row').forEach((r) => r.classList.toggle('on', +r.dataset.row === g))
-    centre(!first)
-    if (!first) history.replaceState(null, '', `#${x.key}/${y.key}`)
-  }
-
-  // Show the 1280 preview at once, then swap in the 4K file from the release when it has loaded.
-  const fill = () => {
-    const want = dl(g, s)
-    $('lbname').textContent = `${no(g, s)}  ${G[g].name}, ${S[s].name.toLowerCase()}`
-    lbimg.alt = $('hero').alt; lbimg.src = src(g, s); lbimg.dataset.want = want
-    const im = new Image(); im.onload = () => { if (lbimg.dataset.want === want) lbimg.src = want }; im.src = want
-  }
-  const full = () => { fill(); lb.showModal(); lb.focus() }
-  $('hero').addEventListener('click', full)
-  lbimg.addEventListener('click', () => lb.close())
-
-  document.addEventListener('click', (ev) => {
-    const b = ev.target.closest('button'); if (!b) return
-    if (b.id === 'zoom' || b.id === 'full') return full()
-    if (b.id === 'lbclose') return lb.close()
-    if (b.dataset.cmd) {
-      const done = (t) => { b.textContent = t; setTimeout(() => (b.textContent = 'copy [+]'), 1400) }
-      return navigator.clipboard ? navigator.clipboard.writeText(b.dataset.cmd).then(() => done('copied'), () => done('select it')) : done('select it')
-    }
-    if (b.dataset.g == null && b.dataset.s == null) return
-    if (b.dataset.g != null) g = +b.dataset.g
-    if (b.dataset.s != null) s = +b.dataset.s
-    show()
-    if (b.classList.contains('pick')) $('top').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' })
-  })
-  // Left and right walk the galaxies. Up and down turn the styles while the shelf or strip has focus.
-  document.addEventListener('keydown', (ev) => {
-    if (ev.metaKey || ev.ctrlKey || ev.altKey || ev.target.closest('input, textarea, .grid, .steps')) return
-    const k = ev.key, inGroup = ev.target.closest('#track, #strip')
-    if ((k === 'f' || k === 'F') && !lb.open) return full()
-    if (k === 'ArrowRight' || k === 'ArrowLeft') g = (g + (k === 'ArrowRight' ? 1 : N - 1)) % N
-    else if (inGroup && (k === 'ArrowDown' || k === 'ArrowUp')) s = (s + (k === 'ArrowDown' ? 1 : NS - 1)) % NS
-    else return
-    ev.preventDefault(); show()
-    if (ev.target.closest('#track')) track.children[N + g].focus({ preventScroll: true })
-    if (ev.target.closest('#strip')) $('strip').children[s].focus({ preventScroll: true })
-  })
-
-  const m = location.hash.slice(1).split('/'), g0 = G.findIndex((x) => x.key === m[0]), s0 = S.findIndex((x) => x.key === m[1])
-  if (g0 >= 0) g = g0
-  if (s0 >= 0) s = s0
-  show(true)
-  addEventListener('resize', () => centre())
-  if (document.fonts) document.fonts.ready.then(() => centre())
-})()
 </script>
+<script src="gallery.js"></script>
 </body>
 </html>

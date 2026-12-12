@@ -1,0 +1,12 @@
+{
+  "name": "webb-reforged-gallery",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun run build && bun --bun vite",
+    "build": "uv run python scripts/build_site.py"
+  },
+  "devDependencies": {
+    "vite": "^8.0.0"
+  }
+}

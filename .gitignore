@@ -12,3 +12,7 @@ __pycache__/
 dist/
 build/
 .DS_Store
+
+# Local site development
+/node_modules/
+/uv.lock
