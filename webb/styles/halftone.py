@@ -10,7 +10,7 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw
 
-from ..canvas import Canvas, blur, from_pil, hexbgr, lerp, rgb255, text, to_pil_rgb
+from ..canvas import DESIGN_W, Canvas, blur, from_pil, hexbgr, lerp, rgb255, text, to_pil_rgb
 from ..subjects import Subject
 from . import riso
 from .riso import LUM, PALE, PURPLE, halftone, layers, multiply_ink, opaque_ink
@@ -94,7 +94,19 @@ def swiss_type(pil, cv: Canvas, s: Subject, fg: str, dim: tuple[int, int, int]) 
     text(d, (m - 0.045 * f.size, m), s.short, f, col, tr)
 
     y = cv.h - cv.px(RULE)
+    # On macOS, FreeType can fail measuring Helvetica below 8 px. Typeset
+    # the small caption at design size, then scale just that strip to fit.
+    if round(12 * k) < 8:
+        strip = Image.new("RGB", (DESIGN_W, RULE), pil.getpixel((0, cv.h - 1)))
+        _caption(ImageDraw.Draw(strip), Canvas(DESIGN_W, RULE), s, col, dim, 0)
+        pil.paste(strip.resize((cv.w, cv.h - y), Image.Resampling.LANCZOS), (0, y))
+    else:
+        _caption(d, cv, s, col, dim, y)
     d.rectangle((m, y, cv.w - m, y + cv.px(2) - 1), fill=col)
+
+
+def _caption(d, cv: Canvas, s: Subject, col, dim, y: int) -> None:
+    k, m = cv.k, cv.px(M)
     fl, fv = cv.font("helv", 12), cv.font("helv-bold", 19)
     rows = info(s)
     widths = [max(d.textlength(a, font=fl), d.textlength(b, font=fv)) for a, b in rows]

@@ -67,7 +67,7 @@ Run `webb render` with no flags for all 42 at 3840 × 2160. If a render fails, t
 <summary>Source files, fonts and local development</summary>
 
 - `webb fetch` downloads the seven source JPEGs in advance. The CLI checks `--originals`, then `WEBB_ORIGINALS`, then an existing `./originals/` directory. Otherwise it uses `webb-reforged/originals/` under `$XDG_CACHE_HOME` or `~/.cache`.
-- The posters use Futura, Helvetica and Courier New on macOS. [Canvas](webb/canvas.py) falls back to Pillow's default font when they’re missing. If a small halftone render fails with `division by zero` on macOS, try `--width 1600`.
+- The posters use Futura, Helvetica and Courier New on macOS. [Canvas](webb/canvas.py) falls back to Pillow's default font when they’re missing.
 - In a checkout, run `uv run webb` in place of `webb` to use your edits. [The site builder](scripts/build_site.py) reads the same galaxy and style lists. Run `uv run python scripts/build_site.py` to rebuild `docs/index.html`.
 
 </details>
